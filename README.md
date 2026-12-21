@@ -10,6 +10,12 @@ This repository contains a personal collection of configuration files and script
 - **files/** – Supporting data files and resources
 - **icon/** – Icons and visual assets referenced by configurations
 
+### Reddit for Surge
+
+Subscribe to [Reddit V2](https://raw.githubusercontent.com/isinglever/adguard/main/module/reddit_en_v2.module) once. Existing subscribers to `reddit_en.module` or `reddit_trans.module` can refresh their current subscription. Keep only one enabled.
+
+Maintain rules in `module/reddit_en_v2.module` and copy the MITM and Script sections to both legacy modules. Run `node --test js/reddit*.test.js` to check compatibility.
+
 ## Structure
 
 ```

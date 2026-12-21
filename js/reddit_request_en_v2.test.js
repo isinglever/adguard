@@ -87,4 +87,4 @@ assert.equal(subredditFeedRequest.body, subredditFeedBody);
 assert.equal(subredditFeedRequest.headers["x-reddit-translations"], undefined);
 assert.equal(subredditFeedRequest.headers["X-Reddit-Translations"], undefined);
 
-console.log("reddit_request tests passed");
+console.log("reddit_request_en_v2 tests passed");
