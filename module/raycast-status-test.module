@@ -1,10 +1,9 @@
 #!name=Raycast Pro Status
-#!desc=重写 Raycast 客户端账号与会话 Pro 状态（仅本地生效，不修改服务端账号），适用于 iOS 与 macOS；启用本模块时请关闭 Raycast Trial Inspector
+#!desc=重写 Raycast 客户端账号 Pro 状态（仅匹配 backend.raycast.com，不拦截 www.raycast.com 网页），适用于 iOS 与 macOS；启用本模块时请关闭 Raycast Trial Inspector
 #!category=App 解锁
 
 [MITM]
-hostname = %APPEND% backend.raycast.com, www.raycast.com
+hostname = %APPEND% backend.raycast.com
 
 [Script]
 raycast_status_test_me = type=http-response,pattern=^https:\/\/backend\.raycast\.com\/api\/v1\/me(?:[?#].*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/raycast/raycast_trial_inspector.js?v=20260906-1,argument=mock-status=1,script-update-interval=0,debug=false,timeout=60
-raycast_status_test_session = type=http-response,pattern=^https:\/\/www\.raycast\.com\/frontend_api\/session(?:[?#].*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/raycast/raycast_trial_inspector.js?v=20260906-1,argument=mock-status=1,script-update-interval=0,debug=false,timeout=60
