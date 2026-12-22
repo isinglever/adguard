@@ -56,7 +56,7 @@
     finish({});
   }
 
-  // Source: js/boldvoice.js sha256=13c2f92cc69e4325cd24d7749c4bacd338726e186956f672cd54eb2b129c0595
+  // Source: js/boldvoice.js sha256=c8ac6e5a99b73b858cad3e3740cdb8aa69d2a277e4a7a2a5cb51742f69355507
 function runBoldVoice($request, $response, $done) {
 // BoldVoice 4.3.9 (5), captured 2026-09-06: local subscription response experiment.
 // See module/boldvoice.md for evidence, setup, and unverified backend fields.
@@ -77,7 +77,7 @@ function runBoldVoice($request, $response, $done) {
   var bundle = header("x-client-bundle-id");
   var boldvoice = bundle ? bundle === "com.wellocution.iosapp" : /^BoldVoice\//.test(header("user-agent"));
   var rc = /^https:\/\/api\.(?:revenuecat|rc-backup)\.com\/v1\/(subscribers\/[^/?#]+(?:\/offerings)?\/?|receipts|product_entitlement_mapping)(?:\?[^#]*)?$/.exec(url);
-  var profile = /^https:\/\/boldvoice-prod\.herokuapp\.com\/api\/v1\/profile(\/subscription)?\/?(?:\?[^#]*)?$/.exec(url);
+  var profile = /^https:\/\/(?:boldvoice-prod\.herokuapp\.com|production-server-mbem\.onrender\.com)\/api\/v1\/profile(\/subscription)?\/?(?:\?[^#]*)?$/.exec(url);
   var customerInfo = rc && !/\/offerings\/?$/.test(rc[1]) && rc[1] !== "product_entitlement_mapping";
   var rcMethod = rc && (rc[1] === "receipts" ? method === "POST" : method === "GET");
   var profileMethod = profile && (profile[1] ? method === "PUT" : method === "GET");

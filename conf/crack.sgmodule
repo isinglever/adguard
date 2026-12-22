@@ -1,5 +1,5 @@
 #!name=Surge Crack
-#!desc=常用 App 会员与功能解锁合集（Calm / Pocket Casts / ELSA / AdGuard / Elevate / Drafts）
+#!desc=常用 App 会员与功能解锁合集（Calm / Pocket Casts / ELSA / AdGuard / Elevate / Drafts / TradingView）
 #!category=App 解锁
 [Rule]
 URL-REGEX,^https:\/\/api\.calm\.com\/device,REJECT-TINYGIF
@@ -19,10 +19,11 @@ calm_amplitude_flags = type=http-response,pattern=^https:\/\/api\.lab\.amplitude
 adguard = type=http-response,pattern=^https:\/\/mobile-api\.adguard\.org\/api\/2\.0\/ios_validate_receipt.+, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/adguard.js
 elevate_account = type=http-response,pattern=^https:\/\/accounts\.elevateapp\.net\/api\/users\?user%5Bauthentication_token*, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/elevate.js
 draft = type=http-response,pattern=^https:\/\/backend\.getdrafts\.com\/api\/v1\/verification\/verify_receipt, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/Drafts.js
+tradingview = type=http-response,pattern=^https:\/\/www\.tradingview\.com\/api\/v1\/user\/profile\/me\/?(?:\?[^#]*)?$, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/tradingview.js
 
 #else
 #elsa_purchase = type=http-response, pattern=^https:\/\/pool\.elsanow\.io\/user\/api\/v2\/purchase$, requires-body=true, max-size=3145728, script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/elsa.js, timeout=60, script-update-interval=0
 
 #cake_path_6 = type=http-request, pattern=^https:\/\/api\.cakeapp\.me\/gw\/path\/main.+, script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/cake_path.js, timeout=60, script-update-interval=0
 [MITM]
-hostname = %APPEND% api.calm.com, api.lab.amplitude.com, mobile-api.adguard.org, accounts.elevateapp.net, backend.getdrafts.com, api.pocketcasts.com, pool.elsanow.io
+hostname = %APPEND% api.calm.com, api.lab.amplitude.com, mobile-api.adguard.org, accounts.elevateapp.net, backend.getdrafts.com, api.pocketcasts.com, pool.elsanow.io, www.tradingview.com

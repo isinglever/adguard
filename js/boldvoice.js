@@ -17,7 +17,7 @@
   var bundle = header("x-client-bundle-id");
   var boldvoice = bundle ? bundle === "com.wellocution.iosapp" : /^BoldVoice\//.test(header("user-agent"));
   var rc = /^https:\/\/api\.(?:revenuecat|rc-backup)\.com\/v1\/(subscribers\/[^/?#]+(?:\/offerings)?\/?|receipts|product_entitlement_mapping)(?:\?[^#]*)?$/.exec(url);
-  var profile = /^https:\/\/boldvoice-prod\.herokuapp\.com\/api\/v1\/profile(\/subscription)?\/?(?:\?[^#]*)?$/.exec(url);
+  var profile = /^https:\/\/(?:boldvoice-prod\.herokuapp\.com|production-server-mbem\.onrender\.com)\/api\/v1\/profile(\/subscription)?\/?(?:\?[^#]*)?$/.exec(url);
   var customerInfo = rc && !/\/offerings\/?$/.test(rc[1]) && rc[1] !== "product_entitlement_mapping";
   var rcMethod = rc && (rc[1] === "receipts" ? method === "POST" : method === "GET");
   var profileMethod = profile && (profile[1] ? method === "PUT" : method === "GET");

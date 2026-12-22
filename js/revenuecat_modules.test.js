@@ -45,6 +45,7 @@ for (const enabled of [[...shared, ...boldvoice], [...boldvoice, ...shared]]) {
   for (const url of [
     "https://boldvoice-prod.herokuapp.com/api/v1/profile?includeReferralRedemption=1",
     "https://boldvoice-prod.herokuapp.com/api/v1/profile/subscription",
+    "https://production-server-mbem.onrender.com/api/v1/profile/subscription",
     "https://production-server-mbem.onrender.com/api/v1/generative/scenarios/page?level=all"
   ]) {
     for (const type of ["http-request", "http-response"]) {

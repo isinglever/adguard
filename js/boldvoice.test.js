@@ -6,6 +6,7 @@ const source = fs.readFileSync(path.join(__dirname, "boldvoice.js"), "utf8");
 const product = "com.wellocution.iosapp.subscription.yearone";
 const rcURL = "https://api.rc-backup.com/v1/subscribers/test-user";
 const profileURL = "https://boldvoice-prod.herokuapp.com/api/v1/profile";
+const renderProfileURL = "https://production-server-mbem.onrender.com/api/v1/profile";
 const headers = { "User-Agent": "BoldVoice/5 CFNetwork/test", "X-Client-Bundle-Id": "com.wellocution.iosapp" };
 const subscriber = {
   entitlements: {
@@ -65,7 +66,8 @@ function checkSubscriber(result) {
 checkSubscriber(JSON.parse(run().body).subscriber);
 for (const [url, method, fixture, nested] of [
   [profileURL + "?includeReferralRedemption=1", "GET", { user, referral: null }, true],
-  [profileURL + "/subscription", "PUT", user, false]
+  [profileURL + "/subscription", "PUT", user, false],
+  [renderProfileURL + "/subscription", "PUT", user, false]
 ]) {
   const request = { url, method, headers: {} };
   const result = JSON.parse(run({ request, body: JSON.stringify(fixture) }).body);
@@ -137,6 +139,7 @@ for (const [name, pattern] of Object.entries(rules)) {
 assert.equal(Object.keys(rules).length, 4, "backend and banner rules only");
 for (const pattern of Object.values(rules)) assert.ok(!pattern.test(rcURL), "RevenueCat belongs to the shared router");
 assert.ok(rules.boldvoice_profile_response.test(profileURL + "/subscription"));
+assert.ok(rules.boldvoice_profile_response.test(renderProfileURL + "/subscription"));
 assert.ok(rules.boldvoice_banner_request.test("https://production-server-mbem.onrender.com/api/v1/generative/scenarios/page?level=all"));
 assert.ok(!rules.boldvoice_banner_response.test("https://production-server-mbem.onrender.com/api/v1/profile/subscription"));
 console.log("BoldVoice: backend shapes, subscription consistency, isolation, cache headers, malformed responses, shared mapping, and module patterns passed.");
