@@ -25,6 +25,15 @@
       if (!body.entitlement || typeof body.entitlement !== "object" || Array.isArray(body.entitlement)) return $done({});
       body.entitlement.plan = "elite";
       body.entitlement.expiresUtc = "2099-12-01T00:00:00Z";
+      if (body.ads && typeof body.ads === "object" && !Array.isArray(body.ads)) {
+        body.ads.enabled = false;
+        if (Object.prototype.hasOwnProperty.call(body.ads, "interstitialAdUnitId")) {
+          body.ads.interstitialAdUnitId = "";
+        }
+      }
+      if (body.paywall && typeof body.paywall === "object" && !Array.isArray(body.paywall)) {
+        body.paywall.enabled = false;
+      }
     } else {
       if (typeof body.id !== "number") return $done({});
       body.badge = "elite";

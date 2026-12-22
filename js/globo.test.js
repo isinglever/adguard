@@ -7,7 +7,7 @@ const source = fs.readFileSync(path.join(__dirname, "globo.js"), "utf8");
 const headers = { "User-Agent": "globo/2.3.1 (app.getglobo.ios; build:9; iOS 27.2.0) Alamofire/5.12.2" };
 const configUrl = "https://api.getglobo.app/api/app-config";
 const profileUrl = "https://api.getglobo.app/api/users/120531/profile/full";
-function run({ url = configUrl, method = "GET", requestHeaders = headers, body = { entitlement: {}, ads: { enabled: true } }, status = 200 } = {}) {
+function run({ url = configUrl, method = "GET", requestHeaders = headers, body = { entitlement: {}, ads: { enabled: true, interstitialAdUnitId: "ca-app-pub-test/123" }, paywall: { enabled: true, productIds: ["globo_elite_annual"] }, arenaReactions: { burst: 5 } }, status = 200 } = {}) {
   const calls = [];
   vm.runInNewContext(source, {
     $request: { url, method, headers: requestHeaders },
@@ -20,7 +20,9 @@ function run({ url = configUrl, method = "GET", requestHeaders = headers, body =
 
 const config = JSON.parse(run().body);
 assert.deepEqual(config.entitlement, { plan: "elite", expiresUtc: "2099-12-01T00:00:00Z" });
-assert.deepEqual(config.ads, { enabled: true });
+assert.deepEqual(config.ads, { enabled: false, interstitialAdUnitId: "" });
+assert.deepEqual(config.paywall, { enabled: false, productIds: ["globo_elite_annual"] });
+assert.deepEqual(config.arenaReactions, { burst: 5 });
 assert.deepEqual(JSON.parse(run({ body: config }).body), config);
 const profile = JSON.parse(run({ url: profileUrl, body: { id: 120531, name: "Test", level: { number: 6 } } }).body);
 assert.equal(profile.badge, "elite");
