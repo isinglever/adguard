@@ -1,0 +1,85 @@
+# Swedish BankID, Swish, Banks, and Local e-Services (Direct)
+# Intended for Surge RULE-SET with DIRECT policy to avoid VPN/datacenter IP
+# blocks and BankID authentication issues.
+
+# --- BankID & Swedish e-ID / Auth Brokers ---
+DOMAIN-SUFFIX,bankid.com
+DOMAIN-SUFFIX,finansiellid.se
+IP-CIDR,185.198.4.0/22,no-resolve
+DOMAIN-SUFFIX,frejaeid.com
+DOMAIN-SUFFIX,frejaorgid.com
+DOMAIN-SUFFIX,swedenconnect.se
+DOMAIN-SUFFIX,grandid.com
+DOMAIN-SUFFIX,signicat.com
+DOMAIN-SUFFIX,criipto.id
+DOMAIN-SUFFIX,idura.eu
+DOMAIN-SUFFIX,scrive.com
+
+# --- Swish & Swedish Payment Infrastructure ---
+DOMAIN-SUFFIX,swish.nu
+DOMAIN-SUFFIX,getswish.se
+DOMAIN-SUFFIX,getswish.net
+DOMAIN-SUFFIX,bankgirot.se
+DOMAIN-SUFFIX,klarna.se
+DOMAIN-SUFFIX,klarna.com
+DOMAIN-SUFFIX,trustly.com
+DOMAIN-SUFFIX,trustly.net
+DOMAIN-SUFFIX,tink.com
+DOMAIN-SUFFIX,zimpler.com
+
+# --- Major Swedish Banks & Sparbanker ---
+DOMAIN-SUFFIX,swedbank.se
+DOMAIN-SUFFIX,swedbank.com
+DOMAIN-SUFFIX,sparbankerna.se
+DOMAIN-SUFFIX,sparbankenskane.se
+DOMAIN-SUFFIX,sparbankensyd.se
+DOMAIN-SUFFIX,sparbankensjuharad.se
+DOMAIN-SUFFIX,seb.se
+DOMAIN-SUFFIX,sebgroup.com
+DOMAIN-SUFFIX,sebkort.com
+DOMAIN-SUFFIX,handelsbanken.se
+DOMAIN-SUFFIX,handelsbanken.com
+DOMAIN-SUFFIX,shb.se
+DOMAIN-SUFFIX,ecster.se
+DOMAIN-SUFFIX,nordea.se
+DOMAIN-SUFFIX,nordea.com
+DOMAIN-SUFFIX,nordea.net
+DOMAIN-SUFFIX,nordeafinans.se
+DOMAIN-SUFFIX,nordeaopenbanking.com
+DOMAIN-SUFFIX,lansforsakringar.se
+DOMAIN-SUFFIX,lf.se
+DOMAIN-SUFFIX,skandia.se
+DOMAIN-SUFFIX,danskebank.se
+DOMAIN-SUFFIX,danskebank.com
+DOMAIN-SUFFIX,icabanken.se
+DOMAIN-SUFFIX,sbab.se
+DOMAIN-SUFFIX,avanza.se
+DOMAIN-SUFFIX,nordnet.se
+DOMAIN-SUFFIX,ikanobank.se
+DOMAIN-SUFFIX,resursbank.se
+DOMAIN-SUFFIX,marginalen.se
+DOMAIN-SUFFIX,collector.se
+DOMAIN-SUFFIX,norionbank.se
+DOMAIN-SUFFIX,alandsbanken.se
+DOMAIN-SUFFIX,forex.se
+DOMAIN-SUFFIX,svea.com
+DOMAIN-SUFFIX,sveabank.se
+
+# --- Swedish Digital Mail, Healthcare & Government Portals ---
+DOMAIN-SUFFIX,kivra.se
+DOMAIN-SUFFIX,kivra.com
+DOMAIN-SUFFIX,minmyndighetspost.se
+DOMAIN-SUFFIX,1177.se
+DOMAIN-SUFFIX,inera.se
+DOMAIN-SUFFIX,skatteverket.se
+DOMAIN-SUFFIX,forsakringskassan.se
+DOMAIN-SUFFIX,migrationsverket.se
+DOMAIN-SUFFIX,csn.se
+DOMAIN-SUFFIX,pensionsmyndigheten.se
+DOMAIN-SUFFIX,arbetsformedlingen.se
+DOMAIN-SUFFIX,transportstyrelsen.se
+DOMAIN-SUFFIX,polisen.se
+DOMAIN-SUFFIX,bolagsverket.se
+DOMAIN-SUFFIX,verksamt.se
+DOMAIN-SUFFIX,kronofogden.se
+DOMAIN-SUFFIX,postnord.se
