@@ -1,10 +1,16 @@
 #!name=Globo Elite
-#!desc=Globo Elite 会员状态与启动付费弹窗屏蔽，适用于 iOS 与 macOS（需开启 Rewrite 与 MITM）
+#!desc=Globo 去插屏广告、屏蔽启动弹窗与会员状态增强，适用于 iOS 与 macOS（需开启 Rewrite 与 MITM）
 #!category=App 解锁
 
+[Rule]
+DOMAIN,fundingchoicesmessages.google.com,REJECT
+DOMAIN,googleads.g.doubleclick.net,REJECT
+DOMAIN,pagead2.googlesyndication.com,REJECT
+DOMAIN,adservice.google.com,REJECT
+
 [Script]
-globo_elite_config = type=http-response,pattern=^https:\/\/api\.getglobo\.app\/api\/app-config(\?[^#]*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/isinglever/adguard/5f559c18541aab461b2a0bc393260a8102531e18/js/globo.js,script-update-interval=86400
-globo_elite_profile = type=http-response,pattern=^https:\/\/api\.getglobo\.app\/api\/users\/[0-9]+\/profile\/full(\?[^#]*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/isinglever/adguard/5f559c18541aab461b2a0bc393260a8102531e18/js/globo.js,script-update-interval=86400
+globo_elite_config = type=http-response,pattern=^https:\/\/api\.getglobo\.app\/api\/app-config(\?[^#]*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/isinglever/adguard/68ba6557996723c8511cd84c535de8801af224c2/js/globo.js,script-update-interval=86400
+globo_elite_profile = type=http-response,pattern=^https:\/\/api\.getglobo\.app\/api\/users\/[0-9]+\/profile\/full(\?[^#]*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/isinglever/adguard/68ba6557996723c8511cd84c535de8801af224c2/js/globo.js,script-update-interval=86400
 
 [Map Local]
 # The 2026-10-09 capture returned only app_launch_paywall in this startup flow.
