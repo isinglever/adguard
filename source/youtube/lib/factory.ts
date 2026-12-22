@@ -21,9 +21,10 @@ const messages = new Map<string, new () => YouTubeMessage>([
   ['get_watch', WatchMessage]
 ])
 
-export default function createMessage (url): YouTubeMessage | null {
+export default function createMessage (url: string): YouTubeMessage | null {
+  const pathname = String(url).split(/[?#]/)[0]
   for (const [path, MessageClass] of messages.entries()) {
-    if (url.includes(path)) {
+    if (pathname.endsWith(`/${path}`)) {
       return new MessageClass()
     }
   }

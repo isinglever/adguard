@@ -206,6 +206,29 @@ for (const bundle of bundles) {
     }
   ))
   assertAdsRemoved(filteredWatch.contents[0].player, `${bundle}: Watch filtering`)
+
+  const truncatedBody = new Uint8Array([0x0a, 0x10, 0x01])
+  const heartbeatOut = await runBundle(bundle, 'player/heartbeat', truncatedBody, {
+    blockAds: false,
+    playbackEnhance: false,
+    captionLang: 'off'
+  })
+  assert.deepEqual(
+    heartbeatOut,
+    truncatedBody,
+    `${bundle}: ignore /player/heartbeat without timing out`
+  )
+
+  const malformedPlayerOut = await runBundle(bundle, 'player', truncatedBody, {
+    blockAds: false,
+    playbackEnhance: false,
+    captionLang: 'off'
+  })
+  assert.deepEqual(
+    malformedPlayerOut,
+    truncatedBody,
+    `${bundle}: exit cleanly when protobuf parsing fails`
+  )
 }
 
 console.log(

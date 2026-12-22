@@ -24,4 +24,5 @@ async function run (): Promise<void> {
 
 run().catch(e => {
   $.log(e.toString())
+  $.exit()
 })

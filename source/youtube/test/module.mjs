@@ -40,6 +40,22 @@ for (const endpoint of [
   assert.ok(responseRule.includes(endpoint), `Missing endpoint: ${endpoint}`)
 }
 
+const responsePatternMatch = responseRule.match(/pattern=([^,]+)/)
+assert.ok(responsePatternMatch, 'The YouTube response rule must define a pattern.')
+const responseRegex = new RegExp(responsePatternMatch[1])
+assert.ok(
+  responseRegex.test('https://youtubei.googleapis.com/youtubei/v1/player'),
+  'The response regex must match /player.'
+)
+assert.ok(
+  responseRegex.test('https://youtubei.googleapis.com/youtubei/v1/player?prettyPrint=false'),
+  'The response regex must match /player with query parameters.'
+)
+assert.ok(
+  !responseRegex.test('https://youtubei.googleapis.com/youtubei/v1/player/heartbeat'),
+  'The response regex must not match /player/heartbeat.'
+)
+
 assert.ok(!moduleText.includes('[Map Local]'))
 assert.ok(!moduleText.includes('googlevideo.com'))
 assert.ok(moduleText.includes('hostname = %APPEND% youtubei.googleapis.com'))
