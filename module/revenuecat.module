@@ -1,6 +1,6 @@
 #!name=RevenueCat Router
 #!desc=Single RevenueCat owner for BoldVoice, Spark, Elevate, and the legacy app mappings. Disable other RevenueCat scripts, including the standalone Spark module. Use with the backend-only BoldVoice module.
-#!category=Self
+#!category=App 解锁
 
 [Script]
 revenuecat_router_request = type=http-request,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers\/[^/?#]+(\/(offerings|attributes))?\/?|receipts|product_entitlement_mapping)(\?[^#]*)?$,requires-body=0,script-path=https://raw.githubusercontent.com/isinglever/adguard/6df6298d99a745357ad33ad8fb93253a6c37a4ba/js/revenuecat_router.js,script-update-interval=86400

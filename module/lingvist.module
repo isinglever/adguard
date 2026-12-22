@@ -1,6 +1,6 @@
 #!name=Lingvist
 #!desc=Client-side Unlimited status, course unlock, and new-card queue priority.
-#!category=Self
+#!category=App 解锁
 
 [MITM]
 hostname = %APPEND% payment-api.lingvist.com, api.lingvist.com, api.adapty.io

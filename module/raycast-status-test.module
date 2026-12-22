@@ -1,6 +1,6 @@
 #!name=Raycast Pro Status
 #!desc=重写 Raycast 客户端账号与会话 Pro 状态（仅本地生效，不修改服务端账号），适用于 iOS 与 macOS；启用本模块时请关闭 Raycast Trial Inspector
-#!category=Self
+#!category=App 解锁
 
 [MITM]
 hostname = %APPEND% backend.raycast.com, www.raycast.com

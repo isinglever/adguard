@@ -1,6 +1,6 @@
 #!name=PocketCast
 #!desc=PocketCast module
-#!category=Self
+#!category=App 解锁
 
 [MITM]
 hostname = %APPEND% api.pocketcasts.com

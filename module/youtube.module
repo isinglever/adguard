@@ -1,6 +1,6 @@
 #!name=Youtube (Music) Enhance
 #!desc=适用于 Youtube & Youtube Music
-#!category=Self
+#!category=去广告与增强
 #!arguments=去广告:false,播放能力增强:false,屏蔽上传按钮:true,屏蔽Shorts按钮:true,屏蔽选段按钮:true,排行榜默认地区:ZZ,字幕翻译语言:zh-Hans,歌词翻译语言:zh-Hans,脚本执行引擎:auto,启用调试模式:false
 #!arguments-desc=- 去广告：[true, false]，默认关闭，Premium 用户建议保持关闭 \n- 播放能力增强：[true, false]，默认关闭以保留原始播放状态 \n- 屏蔽参数：[true, false] \n- 排行榜地区：[ZZ（全球）, US（美国）, off] \n- 翻译参数：[语言代码, off] \n- 脚本引擎：[auto, jsc, webview]\n\n1. 语言代码遵循 Google Translate Languages Codes, 当填入 off 时关闭翻译\n2. 推荐使用 jsc 引擎，但你仍可以切换成 webview 体验 Surge 新特性\n3. 开启调试模式用于输出更多日志
 

@@ -1,6 +1,6 @@
 #!name=Reddit 英文翻译与去广告
 #!desc=开启 Reddit App 英文翻译，支持 Show Original，修复 subreddit 列表，移除广告并隐藏 Games 标签
-#!category=Self
+#!category=去广告与增强
 
 [MITM]
 hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com, cf.gql-fed.reddit.com

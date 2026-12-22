@@ -1,6 +1,6 @@
 #!name=Calm Crack
 #!desc=Enjoy!
-#!category=Self
+#!category=App 解锁
 
 [RULE]
 URL-REGEX,^https:\/\/api\.calm\.com\/device,REJECT-TINYGIF

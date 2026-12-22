@@ -1,6 +1,6 @@
 #!name=LinkedIn 去广告
 #!desc=移除 LinkedIn 首页信息流中的 Promoted（推广）帖子
-#!category=Self
+#!category=去广告与增强
 
 [MITM]
 hostname = %APPEND% www.linkedin.com

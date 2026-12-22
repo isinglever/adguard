@@ -1,6 +1,6 @@
 #!name=YouTube Music Charts Region
 #!desc=仅设置 YouTube Music 排行榜的初始默认地区，不修改播放响应或媒体请求
-#!category=Self
+#!category=去广告与增强
 #!arguments=charts_region:ZZ,script_engine:auto,debug:false
 #!arguments-desc=- charts_region：[ZZ（全球）, US（美国）, off] \n- script_engine：[auto, jsc, webview] \n- debug：[true, false]\n\n手动选择其他排行榜地区后，脚本会保留该选择。
 

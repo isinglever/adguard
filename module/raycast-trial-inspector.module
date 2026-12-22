@@ -1,6 +1,6 @@
 #!name=Raycast Trial Inspector
 #!desc=Log Raycast account/trial state without changing requests or responses.
-#!category=Diagnostics
+#!category=按需工具
 
 [MITM]
 hostname = %APPEND% backend.raycast.com, www.raycast.com

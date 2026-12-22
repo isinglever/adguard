@@ -1,6 +1,6 @@
 #!name=Eusoft
 #!desc=Eusoft module for 每日英语听力
-#!category=Self
+#!category=App 解锁
 
 [MITM]
 hostname = %APPEND% api.esdict.cn

@@ -1,5 +1,6 @@
-#!name= Surge Crack
-#!desc = Crack for some Apps
+#!name=Surge Crack
+#!desc=常用 App 会员与功能解锁合集（Calm / Pocket Casts / ELSA / AdGuard / Elevate / Drafts）
+#!category=App 解锁
 [Rule]
 URL-REGEX,^https:\/\/api\.calm\.com\/device,REJECT-TINYGIF
 URL-REGEX,^https://api\.pocketcasts\.com\/files,REJECT-TINYGIF
