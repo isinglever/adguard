@@ -36,10 +36,12 @@ Local rule found in the captures is outside the router and has not been changed.
 
 ## Routing and behavior
 
-1. Known `x-client-bundle-id` values select BoldVoice or Spark. Header lookup is
-   case-insensitive. The known bundle takes priority over user-agent text.
-2. When that header is absent, exact `BoldVoice/` and `Spark/` prefixes select
-   those apps. A conflicting bundle prevents those user-agent fallbacks.
+1. Known `x-client-bundle-id` values select BoldVoice, Spark, or Drops
+   (`com.planblabs.drops*`). Header lookup is case-insensitive. The known
+   bundle takes priority over user-agent text.
+2. When that header is absent, exact `BoldVoice/`, `Spark/`, and `Drops/`
+   prefixes select those apps. A conflicting bundle prevents those user-agent
+   fallbacks.
 3. `Elevate/` selects the existing Elevate handler. Other supported apps use
    the user-agent prefixes in `js/revenue.js` (177 legacy mappings), matched
    via a compiled prefix regex and flat lookup table with clean plain JS

@@ -31,7 +31,7 @@ function run({ script = source, request = {}, body = JSON.stringify(fixture), st
   assert.equal(calls.length, 1, "complete exactly once");
   return calls[0];
 }
-for (const [ua, file] of [["BoldVoice/5", "js/boldvoice.js"], ["Spark/575", "js/spark.js"], ["Elevate/1", "js/revenuecat.js"]]) {
+for (const [ua, file] of [["BoldVoice/5", "js/boldvoice.js"], ["Spark/575", "js/spark.js"], ["Drops/41.0.0", "js/drops.js"], ["Elevate/1", "js/revenuecat.js"]]) {
   const request = { headers: { "User-Agent": ua } };
   assert.deepEqual(run({ request }), run({ request, script: read(file) }), "preserve existing handler behavior: " + ua);
 }
@@ -52,16 +52,22 @@ for (const headers of [
   { "X-Client-Bundle-Id": "com.mindcompany.spark" },
   { "x-client-bundle-id": "com.mindcompany.spark", "User-Agent": "BoldVoice/5" }
 ]) assert.equal(JSON.parse(run({ request: { headers } }).body).subscriber.entitlements.pro.product_identifier, "ios_subscription_annual_intro_7d_39.99_2026.03.10");
+for (const headers of [
+  { "x-client-bundle-id": "com.planblabs.drops.italian" },
+  { "X-Client-Bundle-Id": "com.planblabs.drops.italian", "User-Agent": "BoldVoice/5" },
+  { "uSeR-aGeNt": "Drops/41.0.0 CFNetwork/3896.300.71.2.4 Darwin/27.3.0" }
+]) assert.equal(JSON.parse(run({ request: { headers } }).body).subscriber.entitlements.premium.product_identifier, "premium_yearly_full_price_tier_a_int");
 assert.equal(JSON.parse(run({ request: { headers: { "uSeR-aGeNt": "HTTPBot/1" } } }).body).subscriber.entitlements.pro.product_identifier, "com.ddgksf2013.premium.yearly");
 for (const headers of [
   {}, { "User-Agent": "UnregisteredApplication/1" }, { "User-Agent": "SparkMail/1" },
   { "User-Agent": "BoldVoice/5", "X-Client-Bundle-Id": "com.other.app" },
-  { "User-Agent": "Spark/575", "x-client-bundle-id": "com.other.app" }
+  { "User-Agent": "Spark/575", "x-client-bundle-id": "com.other.app" },
+  { "User-Agent": "Drops/41.0.0", "x-client-bundle-id": "com.other.app" }
 ]) {
   assert.deepEqual(run({ request: { headers } }), {});
   assert.deepEqual(run({ requestOnly: true, request: { headers: { ...headers, "X-RevenueCat-ETag": "keep" } } }), {});
 }
-for (const ua of ["BoldVoice/5", "Spark/575", "Elevate/1", "HTTPBot/1"]) {
+for (const ua of ["BoldVoice/5", "Spark/575", "Drops/41.0.0", "Elevate/1", "HTTPBot/1"]) {
   const headers = { "User-Agent": ua, "x-revenuecat-etag": "one", "X-RevenueCat-ETag": "two", "IF-NONE-MATCH": "three", "If-Modified-Since": "date", Authorization: "synthetic-token" };
   for (const target of [url, url + "/offerings", url + "/attributes", "https://api.revenuecat.com/v1/product_entitlement_mapping"]) {
     assert.deepEqual(run({ requestOnly: true, request: { url: target, headers } }), { headers: { "User-Agent": ua, Authorization: "synthetic-token" } });

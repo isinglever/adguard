@@ -8,6 +8,7 @@ const root = path.join(__dirname, "..");
 const handlers = {
   runBoldVoice: "js/boldvoice.js",
   runSpark: "js/spark.js",
+  runDrops: "js/drops.js",
   runElevate: "js/revenuecat.js"
 };
 const legacyFile = "js/revenue.js";
@@ -54,5 +55,5 @@ if (process.argv.includes("--check")) {
   console.log("RevenueCat router bundle is current.");
 } else {
   fs.writeFileSync(target, output);
-  console.log("Built js/revenuecat_router.js (" + Buffer.byteLength(output, "utf8") + " bytes) with three local handlers and " + prefixes.length + " deobfuscated legacy mappings.");
+  console.log("Built js/revenuecat_router.js (" + Buffer.byteLength(output, "utf8") + " bytes) with " + Object.keys(handlers).length + " local handlers and " + prefixes.length + " deobfuscated legacy mappings.");
 }

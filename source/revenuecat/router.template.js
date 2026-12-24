@@ -42,8 +42,10 @@
   var legacyEntry = null;
   if (bundle === "com.wellocution.iosapp") handler = runBoldVoice;
   else if (bundle === "com.mindcompany.spark") handler = runSpark;
+  else if (bundle === "com.planblabs.drops" || bundle.indexOf("com.planblabs.drops.") === 0) handler = runDrops;
   else if (ua.indexOf("BoldVoice/") === 0) handler = bundle ? null : runBoldVoice;
   else if (ua.indexOf("Spark/") === 0) handler = bundle ? null : runSpark;
+  else if (ua.indexOf("Drops/") === 0) handler = bundle ? null : runDrops;
   else if (ua === "Elevate" || ua.indexOf("Elevate/") === 0) handler = runElevate;
   else if (ua) {
     legacyEntry = matchLegacy(ua);
