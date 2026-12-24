@@ -148,6 +148,23 @@ for (const bundle of bundles) {
   })
   assert.equal(readRegion(usa), 'US', `${bundle}: inject United States default`)
 
+  const taiwan = await runBundle(bundle, createFixture(), {
+    chartsRegion: 'TW'
+  })
+  assert.equal(readRegion(taiwan), 'TW', `${bundle}: inject Taiwan default`)
+
+  const lowercaseTaiwan = await runBundle(bundle, createFixture(), {
+    chartsRegion: 'tw'
+  })
+  assert.equal(readRegion(lowercaseTaiwan), 'TW', `${bundle}: normalize lowercase region`)
+
+  const invalid = createFixture()
+  assert.deepEqual(
+    await runBundle(bundle, invalid, { chartsRegion: 'INVALID' }),
+    invalid,
+    `${bundle}: ignore invalid charts region`
+  )
+
   const selectedGlobal = createFixture({ region: 'ZZ' })
   assert.deepEqual(
     await runBundle(bundle, selectedGlobal, {

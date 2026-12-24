@@ -14,7 +14,7 @@ function run (): void {
     return
   }
 
-  if (!/^(ZZ|US)$/.test(targetRegion)) {
+  if (!/^[A-Z]{2}$/.test(targetRegion)) {
     $.log(`Unsupported YouTube Music charts region: ${targetRegion}`)
     $.exit()
     return

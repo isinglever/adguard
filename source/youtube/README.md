@@ -31,9 +31,10 @@ The init-playback/UMP implementation remains experimental and is not enabled by
 ## YouTube Music charts region
 
 When an initial `FEmusic_charts` request has no country selector, the request
-script adds one. `chartsRegion` defaults to `ZZ` (Global), accepts `US`, and can
-be disabled with `off`. Explicit country selections and other `/browse`
-requests are left unchanged.
+script adds one. `chartsRegion` accepts any two-letter uppercase country/region
+code (for example `TW` for Taiwan, `ZZ` for Global, `US` for United States;
+`module/youtube.module` defaults to `TW`) and can be disabled with `off`.
+Explicit country selections and other `/browse` requests are left unchanged.
 
 For charts-only use, install `../../module/youtube-music-charts.module`. It does
 not install response scripts, intercept `googlevideo.com`, or modify playback
