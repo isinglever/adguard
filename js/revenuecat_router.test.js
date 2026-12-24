@@ -5,6 +5,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const source = read("js/revenuecat_router.js");
+assert.ok(!source.includes("jsjiami"), "router bundle must not embed obfuscated jsjiami code");
 const url = "https://api.rc-backup.com/v1/subscribers/synthetic-user";
 const fixture = {
   subscriber: {

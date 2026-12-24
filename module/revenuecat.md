@@ -27,11 +27,12 @@ Disable `spark.module` and any remaining scripts matching RevenueCat in the main
 Surge profile or other modules. The Quantumult X rules in `conf/qx_crack.conf`
 are a separate configuration and are not migrated by this Surge module update.
 
-The resulting recommended setup has exactly one request rule and one response
-rule for RevenueCat, regardless of module order. BoldVoice's banner rules still
-work on their own, but its full subscription experiment now uses both modules.
-The existing `File/boldvoice/bold.json` Map Local rule found in the captures is
-outside the router and has not been changed.
+The resulting recommended setup has native `[Header Rewrite]` rules for request
+cache-header stripping (avoiding JS engine cold starts on request paths) and
+exactly one response script rule for RevenueCat, regardless of module order.
+BoldVoice's banner rules still work on their own, but its full subscription
+experiment now uses both modules. The existing `File/boldvoice/bold.json` Map
+Local rule found in the captures is outside the router and has not been changed.
 
 ## Routing and behavior
 
@@ -40,12 +41,18 @@ outside the router and has not been changed.
 2. When that header is absent, exact `BoldVoice/` and `Spark/` prefixes select
    those apps. A conflicting bundle prevents those user-agent fallbacks.
 3. `Elevate/` selects the existing Elevate handler. Other supported apps use
-   the user-agent prefixes in `js/revenue.js` (177 legacy mappings).
+   the user-agent prefixes in `js/revenue.js` (177 legacy mappings), matched
+   via a compiled prefix regex and flat lookup table with clean plain JS
+   (without embedding the obfuscated `jsjiami` runtime).
 4. Unrecognized apps pass through. The legacy script's generic grant for an
    unmatched app is deliberately not invoked by this router.
 
-The router strips conditional-cache headers only for recognized apps and only
-on supported RevenueCat GET endpoints or POST `/v1/receipts`. It edits only
+`module/revenuecat.module` strips conditional-cache headers (`X-RevenueCat-ETag`,
+`If-None-Match`, `If-Modified-Since`) natively via Surge `[Header Rewrite]` so
+request traffic never wakes the JS engine. When `js/revenuecat_router.js` itself
+is invoked in request mode, it still strips those headers only for recognized
+apps on supported GET endpoints or POST `/v1/receipts`. In response mode, it
+exits before header/table lookups on non-2xx or empty responses, and edits only
 successful customer-info JSON, leaving offerings, attributes, and product
 mapping bodies unchanged. Error responses, bodyless 304s, malformed JSON, and
 unexpected subscriber shapes pass through. Authorization headers are preserved.
@@ -69,7 +76,7 @@ node js/revenuecat_modules.test.js
 ```
 
 The generated `js/revenuecat_router.js` records each input file's SHA-256. Commit
-the generated script, then update the two `script-path` pins in
+the generated script, then update the `script-path` pin in
 `module/revenuecat.module` to that commit and publish both commits. Refresh the
 module in Surge to load the new URL. Backend-only BoldVoice changes may also
 require updating its separate script pin.
