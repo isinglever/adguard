@@ -13,10 +13,23 @@ function rules(file) {
       script: path.basename(new URL(line.match(/script-path=([^,]+)/)[1]).pathname)
     }));
 }
-const shared = rules("revenuecat.module"), boldvoice = rules("boldvoice.module");
-assert.equal(shared.length, 2);
-assert.equal(boldvoice.length, 4);
-assert.ok(shared.every(rule => rule.script === "revenuecat_router.js"));
+function headerRewrites(file) {
+  return fs.readFileSync(path.join(root, "module", file), "utf8").split("\n")
+    .filter(line => /^http-request\s+\S+\s+header-del\s+\S+$/.test(line))
+    .map(line => {
+      const [, pattern, action, header] = line.split(/\s+/);
+      return { pattern: new RegExp(pattern), action, header };
+    });
+}
+const shared = rules("revenuecat.module"), sharedHeaders = headerRewrites("revenuecat.module"), boldvoice = rules("boldvoice.module");
+assert.equal(shared.length, 1);
+assert.equal(shared[0].type, "http-response");
+assert.equal(shared[0].script, "revenuecat_router.js");
+assert.equal(sharedHeaders.length, 3);
+assert.deepEqual(
+  sharedHeaders.map(rule => rule.header).sort(),
+  ["If-Modified-Since", "If-None-Match", "X-RevenueCat-ETag"]
+);
 function execute(rule, url, headers, body) {
   const calls = [];
   vm.runInNewContext(fs.readFileSync(path.join(root, "js", rule.script), "utf8"), {
@@ -30,15 +43,16 @@ for (const enabled of [[...shared, ...boldvoice], [...boldvoice, ...shared]]) {
   for (const host of ["api.revenuecat.com", "api.rc-backup.com"]) {
     for (const endpoint of ["subscribers/test-user", "subscribers/test-user/?q=1", "receipts?q=1"]) {
       const url = "https://" + host + "/v1/" + endpoint;
-      for (const type of ["http-request", "http-response"]) {
-        const matches = enabled.filter(rule => rule.type === type && rule.pattern.test(url));
-        assert.equal(matches.length, 1, "one owner for " + type + " " + url);
-        assert.ok(matches[0].name.startsWith("revenuecat_router_"));
-      }
+      assert.equal(enabled.filter(rule => rule.type === "http-request" && rule.pattern.test(url)).length, 0, "no request script for " + url);
+      assert.equal(sharedHeaders.filter(rule => rule.pattern.test(url)).length, 3, "three header-del rules for " + url);
+      const matches = enabled.filter(rule => rule.type === "http-response" && rule.pattern.test(url));
+      assert.equal(matches.length, 1, "one response owner for " + url);
+      assert.equal(matches[0].name, "revenuecat_router_response");
     }
     for (const endpoint of ["subscribers/test-user/offerings", "subscribers/test-user/attributes", "product_entitlement_mapping"]) {
       const url = "https://" + host + "/v1/" + endpoint;
-      assert.equal(enabled.filter(rule => rule.type === "http-request" && rule.pattern.test(url)).length, 1);
+      assert.equal(enabled.filter(rule => rule.type === "http-request" && rule.pattern.test(url)).length, 0);
+      assert.equal(sharedHeaders.filter(rule => rule.pattern.test(url)).length, 3);
       assert.equal(enabled.filter(rule => rule.type === "http-response" && rule.pattern.test(url)).length, 0);
     }
   }
