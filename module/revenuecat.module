@@ -1,5 +1,5 @@
 #!name=RevenueCat Router
-#!desc=Single RevenueCat owner for BoldVoice, Spark, Elevate, and the legacy app mappings. Disable other RevenueCat scripts, including the standalone Spark module. Use with the backend-only BoldVoice module.
+#!desc=Single RevenueCat owner for BoldVoice, Spark, Drops, Elevate, and the legacy app mappings. Disable other RevenueCat scripts, including the standalone Spark module. Use with the backend-only BoldVoice module.
 #!category=App 解锁
 
 [Header Rewrite]
@@ -8,7 +8,7 @@ http-request ^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers\/[^/?
 http-request ^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers\/[^/?#]+(\/(offerings|attributes))?\/?|receipts|product_entitlement_mapping)(\?[^#]*)?$ header-del If-Modified-Since
 
 [Script]
-revenuecat_router_response = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers\/[^/?#]+\/?|receipts)(\?[^#]*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/isinglever/adguard/8b6fd919b9a33a7451806f81d0d73129e3426c3f/js/revenuecat_router.js,script-update-interval=86400
+revenuecat_router_response = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers\/[^/?#]+\/?|receipts)(\?[^#]*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/isinglever/adguard/f9bedadee13f13ac006195499a7bdc8b51444bca/js/revenuecat_router.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% api.revenuecat.com, api.rc-backup.com

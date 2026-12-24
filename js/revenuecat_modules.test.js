@@ -73,6 +73,7 @@ for (const enabled of [[...shared, ...boldvoice], [...boldvoice, ...shared]]) {
   for (const [ua, entitlement, product] of [
     ["BoldVoice/5", "subscription", "com.wellocution.iosapp.subscription.yearone"],
     ["Spark/600", "pro", "ios_subscription_annual_intro_7d_39.99_2026.03.10"],
+    ["Drops/41.0.0", "premium", "premium_yearly_full_price_tier_a_int"],
     ["Elevate/1", "pro", "com.elevateapp.elevate.lifetime_subscription"]
   ]) {
     const result = execute(rule, url, { "User-Agent": ua }, { subscriber: { entitlements: {}, subscriptions: {} } });
