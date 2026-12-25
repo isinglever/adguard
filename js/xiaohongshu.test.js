@@ -377,4 +377,37 @@ for (const tc of [
   assert.deepEqual(run(tc), {});
 }
 
-console.log("Xiaohongshu: config, splash, flag_exp, switch_config, search, feed, media, comments, and guards passed.");
+// 11. Module file checks (unique names, valid patterns, query-string argument parsing)
+{
+  const moduleText = fs.readFileSync(path.join(__dirname, "../module/xiaohongshu.module"), "utf8");
+  const scriptLines = moduleText.split("\n").filter((line) => line.startsWith("xhs_"));
+  assert.equal(scriptLines.length, 8);
+
+  const names = new Set();
+  const patterns = {};
+  for (const line of scriptLines) {
+    const name = line.split("=")[0].trim();
+    assert.equal(names.has(name), false, `Duplicate script name: ${name}`);
+    names.add(name);
+    const match = line.match(/pattern=(.*?),requires-body=1/);
+    assert.ok(match, `Missing pattern in line: ${line}`);
+    patterns[name] = new RegExp(match[1]);
+  }
+
+  assert.ok(patterns.xhs_config.test("https://edith.xiaohongshu.com/api/sns/v1/system_service/config?launchtimes=15"));
+  assert.ok(patterns.xhs_config.test("https://edith.rnote.com/api/sns/v2/system_service/splash_config"));
+  assert.ok(patterns.xhs_flag_exp.test("https://edith.xiaohongshu.com/api/sns/v3/system_service/flag_exp?deviceLevel=3"));
+  assert.ok(patterns.xhs_switch_config.test("https://edith.xiaohongshu.com/api/sns/v1/system/switch_config?api_level=27.3"));
+  assert.ok(patterns.xhs_search.test("https://so.xiaohongshu.com/api/sns/v10/search/notes?keyword=abc"));
+  assert.ok(patterns.xhs_feed.test("https://rec.xiaohongshu.com/api/sns/v6/homefeed?foo=1"));
+  assert.ok(patterns.xhs_feed.test("https://edith.xiaohongshu.com/api/sns/v2/user/followings/followfeed"));
+  assert.ok(patterns.xhs_feed.test("https://edith.xiaohongshu.com/api/sns/v5/recommend/user/follow_recommend?u=1"));
+  assert.ok(patterns.xhs_widgets.test("https://edith.xiaohongshu.com/api/sns/v2/note/widgets?id=1"));
+  assert.ok(patterns.xhs_media.test("https://edith.xiaohongshu.com/api/sns/v1/note/live_photo/save"));
+  assert.ok(patterns.xhs_media.test("https://edith.xiaohongshu.com/api/sns/v10/note/video/save?note_id=1"));
+  assert.ok(patterns.xhs_comment.test("https://edith.xiaohongshu.com/api/sns/v5/note/comment/list?note_id=1"));
+  assert.ok(patterns.xhs_comment.test("https://edith.xiaohongshu.com/api/sns/v1/interaction/comment/video/download?a=1"));
+  assert.equal(patterns.xhs_config.test("https://edith.xiaohongshu.com/api/sns/v1/system_service/launch?build=1"), false);
+}
+
+console.log("Xiaohongshu: config, splash, flag_exp, switch_config, search, feed, media, comments, guards, and module patterns passed.");
