@@ -1,9 +1,11 @@
 let obj = JSON.parse($response.body);
 
-obj.extra = {
-    "subscriptionStatus" : "FREE_TRIAL",
-    "membershipSource" : "CAKE",
-    "membership" : "PLUS"
-  };
+if (!obj.extra || typeof obj.extra !== "object" || Array.isArray(obj.extra)) {
+    obj.extra = {};
+}
+
+obj.extra.subscriptionStatus = "FREE_TRIAL";
+obj.extra.membershipSource = "CAKE";
+obj.extra.membership = "PLUS";
 
 $done({body: JSON.stringify(obj)});
