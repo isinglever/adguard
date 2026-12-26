@@ -43,8 +43,8 @@ export abstract class YouTubeMessage {
       homeIcon: 1155,
       youIcon: 1158,
       musicHomeIcon: 292,
-      musicLibraryIcon: 68,
-      hideMusicTabLabels: true,
+      musicLibraryIcon: 'off',
+      hideMusicTabLabels: false,
       blockAds: false,
       playbackEnhance: false,
       debug: false

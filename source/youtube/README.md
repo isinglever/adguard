@@ -21,8 +21,8 @@ The init-playback/UMP implementation remains experimental and is not enabled by
 - `homeIcon` overrides the Home tab (`FEwhat_to_watch`) `icon.iconType` (default `1155`, `TAB_SUBSCRIPTIONS_CAIRO`; set `off` to keep the server icon).
 - `youIcon` overrides the You tab (`FElibrary`) `icon.iconType` (default `1158`, `ACCOUNT_CIRCLE_CAIRO`; removes the avatar thumbnail field `10` on `iconRender`; set `off` to keep the server avatar/icon).
 - `musicHomeIcon` overrides the YouTube Music Home tab (`FEmusic_home`) `icon.iconType` (default `292`, compass `TAB_EXPLORE`; set `off` to keep the server icon).
-- `musicLibraryIcon` overrides the YouTube Music Library tab (`FEmusic_library_landing`) `icon.iconType` (default `68`, classic `TAB_LIBRARY`; set `off` to keep the server icon).
-- `hideMusicTabLabels` removes the title text field `3` from YouTube Music `labelRender` pivot bar items (default `true`).
+- `musicLibraryIcon` overrides the YouTube Music Library tab (`FEmusic_library_landing`) `icon.iconType` (default `off`, keeping the server bookmark icon).
+- `hideMusicTabLabels` removes the title text field `3` from YouTube Music `labelRender` pivot bar items (default `false`).
 
 ## Playback safety and ad filtering
 

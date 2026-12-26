@@ -307,6 +307,24 @@ for (const bundle of bundles) {
   assert.deepEqual(
     readItems4State(musicDefault),
     [
+      { browseId: 'FEmusic_home', iconType: 292, unknownNos: [3, 4] },
+      { browseId: 'FEsearch', iconType: 60, unknownNos: [3, 4, 10] },
+      { browseId: 'FEmusic_library_landing', iconType: 1266, unknownNos: [3, 4, 10] }
+    ],
+    bundle
+  )
+
+  const musicCustom = await runBundle(bundle, createMusicFixture(), {
+    blockUpload: true,
+    blockShorts: false,
+    blockImmersive: false,
+    musicHomeIcon: '292',
+    musicLibraryIcon: '68',
+    hideMusicTabLabels: true
+  })
+  assert.deepEqual(
+    readItems4State(musicCustom),
+    [
       { browseId: 'FEmusic_home', iconType: 292, unknownNos: [4] },
       { browseId: 'FEsearch', iconType: 60, unknownNos: [4, 10] },
       { browseId: 'FEmusic_library_landing', iconType: 68, unknownNos: [4, 10] }
