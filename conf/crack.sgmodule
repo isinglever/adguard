@@ -8,8 +8,6 @@ URL-REGEX,^https:\/\/pool\.elsanow\.io\/feeds\/api\/feeds.+,REJECT-TINYGIF
 
 [Map Local]
 ^https:\/\/api\.pocketcasts\.com\/subscription\/status$ data="Pocket"
-^https:\/\/www\.tradingview\.com\/api\/v1\/offers\/?(?:\?[^#]*)?$ data-type=text data="{}" status-code=200 header="Content-Type:application/json; charset=utf-8"
-^https:\/\/www\.tradingview\.com\/order\/mobile\/offers\/?(?:\?[^#]*)?$ data-type=text data="{\"offers\":[]}" status-code=200 header="Content-Type:application/json; charset=utf-8"
 
 [Header Rewrite]
 ^https:\/\/pool\.elsanow\.io\/entitlement\/api\/v1\/user\/entitlements.+ header-replace x-session-token F3S0w0bysBQFdbjtxpFurrFv2ItBBcBkVQxUddQW+9vjt2JXM751ksqq5GAWpkl+kk9nhig9BGh9JhYHQaokmendY6zLZDscHiRkZD2HrdJclKVCLordAARJhYIrf5C+5OSK6ax2TA45CKi8S09FEtYXN4noXO7gt42NT6WPIv6DKhdIwVxQuIAMLU5abmpMTDlyWeI4ulBWcOQbuZWWZg==
@@ -21,7 +19,7 @@ calm_amplitude_flags = type=http-response,pattern=^https:\/\/api\.lab\.amplitude
 adguard = type=http-response,pattern=^https:\/\/mobile-api\.adguard\.org\/api\/2\.0\/ios_validate_receipt.+, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/adguard.js
 elevate_account = type=http-response,pattern=^https:\/\/accounts\.elevateapp\.net\/api\/users\?user%5Bauthentication_token*, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/elevate.js
 draft = type=http-response,pattern=^https:\/\/backend\.getdrafts\.com\/api\/v1\/verification\/verify_receipt, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/89996462/Quantumult-X/main/ycdz/Drafts.js
-tradingview = type=http-response,pattern=^https:\/\/www\.tradingview\.com\/api\/v1\/user\/profile\/me\/?(?:\?[^#]*)?$, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/tradingview.js
+tradingview = type=http-response,pattern=^https:\/\/www\.tradingview\.com\/(?:api\/v1\/user\/profile\/me|api\/v1\/offers|order\/mobile\/offers|accounts\/(?:complete\/[^\/?#]+|signin))\/?(?:\?[^#]*)?$, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/tradingview.js
 
 #else
 #elsa_purchase = type=http-response, pattern=^https:\/\/pool\.elsanow\.io\/user\/api\/v2\/purchase$, requires-body=true, max-size=3145728, script-path=https://raw.githubusercontent.com/isinglever/adguard/main/js/elsa.js, timeout=60, script-update-interval=0
