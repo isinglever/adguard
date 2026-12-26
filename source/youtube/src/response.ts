@@ -368,8 +368,16 @@ export class GuideMessage extends YouTubeMessage {
     if (homeIcon !== null) iconOverrides.FEwhat_to_watch = homeIcon
     const youIcon = this.parseIconType(this.argument.youIcon)
     if (youIcon !== null) iconOverrides.FElibrary = youIcon
+    const musicHomeIcon = this.parseIconType(this.argument.musicHomeIcon)
+    if (musicHomeIcon !== null) iconOverrides.FEmusic_home = musicHomeIcon
+    const musicLibraryIcon = this.parseIconType(this.argument.musicLibraryIcon)
+    if (musicLibraryIcon !== null) iconOverrides.FEmusic_library_landing = musicLibraryIcon
 
     this.iterate(this.message, 'rendererItems', (obj) => {
+      const isMusicGuide = obj.rendererItems.some((rendererItem) => {
+        const id = rendererItem?.iconRender?.browseId || rendererItem?.labelRender?.browseId
+        return typeof id === 'string' && id.startsWith('FEmusic_')
+      })
       for (let i = obj.rendererItems.length - 1; i >= 0; i--) {
         const item = obj.rendererItems[i]
         const entry = item?.iconRender || item?.labelRender
@@ -386,6 +394,11 @@ export class GuideMessage extends YouTubeMessage {
             this.needProcess = true
           }
           if (item.iconRender && this.removeUnknownField(item.iconRender, 10, WireType.LengthDelimited)) {
+            this.needProcess = true
+          }
+        }
+        if (isMusicGuide && this.argument.hideMusicTabLabels && item?.labelRender) {
+          if (this.removeUnknownField(item.labelRender, 3, WireType.LengthDelimited)) {
             this.needProcess = true
           }
         }

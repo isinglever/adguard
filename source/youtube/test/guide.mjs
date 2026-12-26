@@ -171,6 +171,48 @@ function readIconState (body) {
   }
 }
 
+function createMusicFixture () {
+  const makeMusicItem = (browseId, iconType, title, targetId) => {
+    const entry = new guideEntryRenderer({
+      browseId,
+      icon: new GuideIcon({ iconType })
+    })
+    proto3.bin.onUnknownField(entry, 3, WireType.LengthDelimited, encodeLengthDelimitedString(title))
+    proto3.bin.onUnknownField(entry, 4, WireType.LengthDelimited, encodeLengthDelimitedString(title))
+    if (targetId) {
+      proto3.bin.onUnknownField(entry, 10, WireType.LengthDelimited, encodeLengthDelimitedString(targetId))
+    }
+    return new RendererItem({ labelRender: entry })
+  }
+
+  return new Guide({
+    items4: [
+      new Item({
+        guideSectionRenderer: new GuideSectionRenderer({
+          rendererItems: [
+            makeMusicItem('FEmusic_home', 65, 'Home', ''),
+            makeMusicItem('FEsearch', 60, 'Search', 'pivot-music-search'),
+            makeMusicItem('FEmusic_library_landing', 1266, 'Library', 'pivot-music-library')
+          ]
+        })
+      })
+    ]
+  }).toBinary()
+}
+
+function readItems4State (body) {
+  const guide = Guide.fromBinary(body)
+  return guide.items4[0].guideSectionRenderer.rendererItems.map(item => {
+    const entry = item.iconRender || item.labelRender
+    const unknownNos = proto3.bin.listUnknownFields(entry).map(field => field.no)
+    return {
+      browseId: entry.browseId,
+      iconType: entry.icon?.iconType ?? null,
+      unknownNos
+    }
+  })
+}
+
 for (const bundle of bundles) {
   const blocked = await runBundle(bundle, createFixture(), {
     blockUpload: true,
@@ -254,6 +296,39 @@ for (const bundle of bundles) {
   assert.deepEqual(
     readIconState(disabledIcons),
     { items4: expectedDisabled, items6: expectedDisabled },
+    bundle
+  )
+
+  const musicDefault = await runBundle(bundle, createMusicFixture(), {
+    blockUpload: true,
+    blockShorts: false,
+    blockImmersive: false
+  })
+  assert.deepEqual(
+    readItems4State(musicDefault),
+    [
+      { browseId: 'FEmusic_home', iconType: 292, unknownNos: [4] },
+      { browseId: 'FEsearch', iconType: 60, unknownNos: [4, 10] },
+      { browseId: 'FEmusic_library_landing', iconType: 68, unknownNos: [4, 10] }
+    ],
+    bundle
+  )
+
+  const musicDisabled = await runBundle(bundle, createMusicFixture(), {
+    blockUpload: true,
+    blockShorts: false,
+    blockImmersive: false,
+    musicHomeIcon: 'off',
+    musicLibraryIcon: 'off',
+    hideMusicTabLabels: false
+  })
+  assert.deepEqual(
+    readItems4State(musicDisabled),
+    [
+      { browseId: 'FEmusic_home', iconType: 65, unknownNos: [3, 4] },
+      { browseId: 'FEsearch', iconType: 60, unknownNos: [3, 4, 10] },
+      { browseId: 'FEmusic_library_landing', iconType: 1266, unknownNos: [3, 4, 10] }
+    ],
     bundle
   )
 }

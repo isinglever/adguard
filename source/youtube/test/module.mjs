@@ -26,10 +26,16 @@ assert.ok(moduleText.includes('去广告:false'))
 assert.ok(moduleText.includes('播放能力增强:false'))
 assert.ok(moduleText.includes('首页图标:1155'))
 assert.ok(moduleText.includes('用户图标:1158'))
+assert.ok(moduleText.includes('Music首页图标:292'))
+assert.ok(moduleText.includes('Music媒体库图标:68'))
+assert.ok(moduleText.includes('隐藏Music底栏文字:true'))
 assert.ok(responseRule.includes('"blockAds":{{{去广告}}}'))
 assert.ok(responseRule.includes('"playbackEnhance":{{{播放能力增强}}}'))
 assert.ok(responseRule.includes('"homeIcon":"{{{首页图标}}}"'))
 assert.ok(responseRule.includes('"youIcon":"{{{用户图标}}}"'))
+assert.ok(responseRule.includes('"musicHomeIcon":"{{{Music首页图标}}}"'))
+assert.ok(responseRule.includes('"musicLibraryIcon":"{{{Music媒体库图标}}}"'))
+assert.ok(responseRule.includes('"hideMusicTabLabels":{{{隐藏Music底栏文字}}}'))
 
 for (const endpoint of [
   'browse',

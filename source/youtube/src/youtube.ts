@@ -42,6 +42,9 @@ export abstract class YouTubeMessage {
       blockImmersive: true,
       homeIcon: 1155,
       youIcon: 1158,
+      musicHomeIcon: 292,
+      musicLibraryIcon: 68,
+      hideMusicTabLabels: true,
       blockAds: false,
       playbackEnhance: false,
       debug: false
