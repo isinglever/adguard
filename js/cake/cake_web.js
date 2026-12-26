@@ -24,104 +24,6 @@
       }
     }
 
-    function setInitialMembership(nextData) {
-      var initialState =
-        nextData && nextData.props && nextData.props.initialState;
-      var initialAuth = initialState && initialState.initialAuth;
-
-      if (!initialAuth || typeof initialAuth !== 'object') {
-        return;
-      }
-
-      initialAuth.membership = 'PLUS';
-      initialAuth.membershipFamilyType = '';
-      initialAuth.hasFamilyMembership = false;
-    }
-
-    function safelySerializeForHtml(value) {
-      return JSON.stringify(value)
-        .replace(/&/g, '\\u0026')
-        .replace(/</g, '\\u003c')
-        .replace(/>/g, '\\u003e');
-    }
-
-    function rewriteNextDataHtml(html) {
-      var nextDataPattern =
-        /(<script\b[^>]*\bid=(["'])__NEXT_DATA__\2[^>]*>)([\s\S]*?)(<\/script>)/i;
-      var match = nextDataPattern.exec(html);
-
-      if (!match) {
-        return html;
-      }
-
-      var nextData = JSON.parse(match[3]);
-      setInitialMembership(nextData);
-      var serialized = safelySerializeForHtml(nextData);
-
-      return html.replace(nextDataPattern, function (_, opening, quote, json, closing) {
-        return opening + serialized + closing;
-      });
-    }
-
-    function normalizeMembershipAndAccess(value) {
-      if (!value || typeof value !== 'object') {
-        return;
-      }
-
-      if (Array.isArray(value)) {
-        for (var i = 0; i < value.length; i += 1) {
-          normalizeMembershipAndAccess(value[i]);
-        }
-        return;
-      }
-
-      if (
-        Object.prototype.hasOwnProperty.call(value, 'membership') &&
-        typeof value.membership === 'string'
-      ) {
-        value.membership = 'PLUS';
-      }
-
-      if (
-        Object.prototype.hasOwnProperty.call(value, 'membershipSource') &&
-        typeof value.membershipSource === 'string'
-      ) {
-        value.membershipSource = 'CAKE';
-      }
-
-      if (
-        Object.prototype.hasOwnProperty.call(value, 'subscriptionStatus') &&
-        typeof value.subscriptionStatus === 'string'
-      ) {
-        value.subscriptionStatus = 'FREE_TRIAL';
-      }
-
-      if (Object.prototype.hasOwnProperty.call(value, 'isMembership')) {
-        value.isMembership = true;
-      }
-
-      if (Object.prototype.hasOwnProperty.call(value, 'restrictedNow')) {
-        value.restrictedNow = false;
-      }
-
-      if (Object.prototype.hasOwnProperty.call(value, 'membershipOnly')) {
-        value.membershipOnly = false;
-      }
-
-      if (Object.prototype.hasOwnProperty.call(value, 'freeCoreQuiz')) {
-        value.freeCoreQuiz = true;
-      }
-
-      if (Object.prototype.hasOwnProperty.call(value, 'restrictedAfterFreeTrial')) {
-        value.restrictedAfterFreeTrial = false;
-      }
-
-      var keys = Object.keys(value);
-      for (var j = 0; j < keys.length; j += 1) {
-        normalizeMembershipAndAccess(value[keys[j]]);
-      }
-    }
-
     function hasMembershipSaleTarget(value) {
       if (!value || typeof value !== 'object') {
         return false;
@@ -211,41 +113,18 @@
       }
     }
 
-    function applyCommandOverrides(obj, command) {
-      if (command === '/auth/account') {
-        obj.data = obj.data && typeof obj.data === 'object' ? obj.data : {};
-        obj.extra = obj.extra && typeof obj.extra === 'object' ? obj.extra : {};
-        obj.data.membership = 'PLUS';
-        obj.extra.membership = 'PLUS';
-        obj.extra.membershipSource = 'CAKE';
-        obj.extra.subscriptionStatus = 'FREE_TRIAL';
-        obj.extra.hasPurchaseHistory = true;
-      }
-
-      if (command === '/app/start') {
-        obj.extra = obj.extra && typeof obj.extra === 'object' ? obj.extra : {};
-        obj.extra.membership = 'PLUS';
-        obj.extra.membershipSource = 'CAKE';
-        obj.extra.subscriptionStatus = 'FREE_TRIAL';
-      }
-    }
-
-    if (/^\s*</.test(body) && body.indexOf('__NEXT_DATA__') !== -1) {
-      var rewrittenHtml = rewriteNextDataHtml(body);
-      $done({ body: rewrittenHtml });
-      return;
-    }
-
     if (!/^\s*[\[{]/.test(body)) {
       $done({});
       return;
     }
 
-    var obj = JSON.parse(body);
     var command = getCommand(requestUrl);
 
-    applyCommandOverrides(obj, command);
-    normalizeMembershipAndAccess(obj);
+    if (command === '/app/start' || command === '/auth/account') {
+      $done({});
+      return;
+    }
+    var obj = JSON.parse(body);
     prunePromotions(obj);
 
     $done({ body: JSON.stringify(obj) });

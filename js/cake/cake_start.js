@@ -1,9 +1,2 @@
-let obj = JSON.parse($response.body);
-
-obj.extra = {
-    "subscriptionStatus" : "FREE_TRIAL",
-    "membershipSource" : "CAKE",
-    "membership" : "PLUS"
-  };
-
-$done({body: JSON.stringify(obj)});
+// Older module versions may still call this script. Preserve the original response.
+$done({});
