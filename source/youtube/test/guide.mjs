@@ -211,9 +211,9 @@ for (const bundle of bundles) {
     blockImmersive: false
   })
   const expectedDefault = [
-    { browseId: 'FEwhat_to_watch', iconType: 292, unknownNos: [] },
+    { browseId: 'FEwhat_to_watch', iconType: 1155, unknownNos: [] },
     { browseId: 'FEshorts', iconType: 1157, unknownNos: [] },
-    { browseId: 'FElibrary', iconType: 1162, unknownNos: [2] }
+    { browseId: 'FElibrary', iconType: 1158, unknownNos: [2] }
   ]
   assert.deepEqual(
     readIconState(defaultIcons),

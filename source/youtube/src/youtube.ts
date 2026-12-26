@@ -40,8 +40,8 @@ export abstract class YouTubeMessage {
       blockUpload: true,
       blockShorts: true,
       blockImmersive: true,
-      homeIcon: 292,
-      youIcon: 1162,
+      homeIcon: 1155,
+      youIcon: 1158,
       blockAds: false,
       playbackEnhance: false,
       debug: false
