@@ -15,6 +15,10 @@ message RendererItem {
   guideEntryRenderer iconRender = 318370163;
   guideEntryRenderer labelRender = 117501096;
 }
+message GuideIcon {
+  int32 iconType = 1;
+}
 message guideEntryRenderer {
   string browseId = 1;
+  GuideIcon icon = 5;
 }

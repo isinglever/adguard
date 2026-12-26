@@ -40,6 +40,8 @@ export abstract class YouTubeMessage {
       blockUpload: true,
       blockShorts: true,
       blockImmersive: true,
+      homeIcon: 292,
+      youIcon: 1162,
       blockAds: false,
       playbackEnhance: false,
       debug: false
@@ -78,6 +80,24 @@ export abstract class YouTubeMessage {
       return msg.getType().runtime.bin.listUnknownFields(msg)
     }
     return []
+  }
+
+  removeUnknownField (msg: any, fieldNo: number, wireType?: WireType): boolean {
+    if (!(msg instanceof Message)) return false
+    const bin = msg.getType().runtime.bin
+    const unknownFields = bin.listUnknownFields(msg)
+    let removed = false
+    const remaining = unknownFields.filter((field) => {
+      const match = field.no === fieldNo && (wireType === undefined || field.wireType === wireType)
+      if (match) removed = true
+      return !match
+    })
+    if (!removed) return false
+    bin.discardUnknownFields(msg)
+    for (const field of remaining) {
+      bin.onUnknownField(msg, field.no, field.wireType, field.data)
+    }
+    return true
   }
 
   save (): void {

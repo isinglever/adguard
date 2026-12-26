@@ -2,8 +2,10 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
 
+import { WireType, proto3 } from '@bufbuild/protobuf'
 import {
   Guide,
+  GuideIcon,
   GuideSectionRenderer,
   Item,
   RendererItem,
@@ -114,6 +116,61 @@ const bundles = process.env.PREVIEW_ONLY
       './dist/youtube.response.preview.js'
     ]
 
+function encodeLengthDelimitedString (text) {
+  const bytes = new TextEncoder().encode(text)
+  return Uint8Array.from([bytes.length, ...bytes])
+}
+
+function createIconFixture () {
+  const buildSection = () => {
+    const home = new guideEntryRenderer({
+      browseId: 'FEwhat_to_watch',
+      icon: new GuideIcon({ iconType: 1154 })
+    })
+    const shorts = new guideEntryRenderer({
+      browseId: 'FEshorts',
+      icon: new GuideIcon({ iconType: 1157 })
+    })
+    const you = new guideEntryRenderer({
+      browseId: 'FElibrary'
+    })
+    proto3.bin.onUnknownField(you, 2, WireType.LengthDelimited, encodeLengthDelimitedString('pivot-you'))
+    proto3.bin.onUnknownField(you, 10, WireType.LengthDelimited, encodeLengthDelimitedString('fake-thumbnail-payload'))
+
+    return new Item({
+      guideSectionRenderer: new GuideSectionRenderer({
+        rendererItems: [
+          new RendererItem({ iconRender: home }),
+          new RendererItem({ iconRender: shorts }),
+          new RendererItem({ iconRender: you })
+        ]
+      })
+    })
+  }
+
+  return new Guide({
+    items4: [buildSection()],
+    items6: [buildSection()]
+  }).toBinary()
+}
+
+function readIconState (body) {
+  const guide = Guide.fromBinary(body)
+  const extract = (items) => items[0].guideSectionRenderer.rendererItems.map(item => {
+    const entry = item.iconRender || item.labelRender
+    const unknownNos = proto3.bin.listUnknownFields(entry).map(field => field.no)
+    return {
+      browseId: entry.browseId,
+      iconType: entry.icon?.iconType ?? null,
+      unknownNos
+    }
+  })
+  return {
+    items4: extract(guide.items4),
+    items6: extract(guide.items6)
+  }
+}
+
 for (const bundle of bundles) {
   const blocked = await runBundle(bundle, createFixture(), {
     blockUpload: true,
@@ -145,6 +202,58 @@ for (const bundle of bundles) {
   assert.deepEqual(
     readBrowseIds(allowed),
     [...browseIds.slice(1), retainedId],
+    bundle
+  )
+
+  const defaultIcons = await runBundle(bundle, createIconFixture(), {
+    blockUpload: true,
+    blockShorts: false,
+    blockImmersive: false
+  })
+  const expectedDefault = [
+    { browseId: 'FEwhat_to_watch', iconType: 292, unknownNos: [] },
+    { browseId: 'FEshorts', iconType: 1157, unknownNos: [] },
+    { browseId: 'FElibrary', iconType: 1162, unknownNos: [2] }
+  ]
+  assert.deepEqual(
+    readIconState(defaultIcons),
+    { items4: expectedDefault, items6: expectedDefault },
+    bundle
+  )
+
+  const customIcons = await runBundle(bundle, createIconFixture(), {
+    blockUpload: true,
+    blockShorts: false,
+    blockImmersive: false,
+    homeIcon: '65',
+    youIcon: '44'
+  })
+  const expectedCustom = [
+    { browseId: 'FEwhat_to_watch', iconType: 65, unknownNos: [] },
+    { browseId: 'FEshorts', iconType: 1157, unknownNos: [] },
+    { browseId: 'FElibrary', iconType: 44, unknownNos: [2] }
+  ]
+  assert.deepEqual(
+    readIconState(customIcons),
+    { items4: expectedCustom, items6: expectedCustom },
+    bundle
+  )
+
+  const disabledIcons = await runBundle(bundle, createIconFixture(), {
+    blockUpload: true,
+    blockShorts: false,
+    blockImmersive: false,
+    homeIcon: 'off',
+    youIcon: 'off'
+  })
+  const expectedDisabled = [
+    { browseId: 'FEwhat_to_watch', iconType: 1154, unknownNos: [] },
+    { browseId: 'FEshorts', iconType: 1157, unknownNos: [] },
+    { browseId: 'FElibrary', iconType: null, unknownNos: [2, 10] }
+  ]
+  assert.deepEqual(
+    readIconState(disabledIcons),
+    { items4: expectedDisabled, items6: expectedDisabled },
     bundle
   )
 }

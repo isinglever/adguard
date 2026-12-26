@@ -24,8 +24,12 @@ assert.ok(requestRule.includes('youtube.request.js'))
 assert.ok(moduleText.includes('排行榜默认地区:TW'))
 assert.ok(moduleText.includes('去广告:false'))
 assert.ok(moduleText.includes('播放能力增强:false'))
+assert.ok(moduleText.includes('首页图标:292'))
+assert.ok(moduleText.includes('用户图标:1162'))
 assert.ok(responseRule.includes('"blockAds":{{{去广告}}}'))
 assert.ok(responseRule.includes('"playbackEnhance":{{{播放能力增强}}}'))
+assert.ok(responseRule.includes('"homeIcon":"{{{首页图标}}}"'))
+assert.ok(responseRule.includes('"youIcon":"{{{用户图标}}}"'))
 
 for (const endpoint of [
   'browse',

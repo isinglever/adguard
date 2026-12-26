@@ -4,7 +4,7 @@ import { Browse } from '../lib/protobuf/response/browse_pb.js'
 import { Next } from '../lib/protobuf/response/next_pb.js'
 import { Search } from '../lib/protobuf/response/search_pb.js'
 import { Shorts } from '../lib/protobuf/response/shorts_pb.js'
-import { Guide } from '../lib/protobuf/response/guide_pb.js'
+import { Guide, GuideIcon } from '../lib/protobuf/response/guide_pb.js'
 import { Player, BackgroundPlayer, BackgroundPlayerRender, TranslationLanguage, CaptionTrack } from '../lib/protobuf/response/player_pb.js'
 import { Setting, SubSetting, SettingItem } from '../lib/protobuf/response/setting_pb.js'
 import { Watch } from '../lib/protobuf/response/watch_pb.js'
@@ -13,7 +13,7 @@ import { YouTubeMessage } from './youtube'
 import { $ } from '../lib/env'
 import { translateURL } from '../lib/googleTranslate'
 import { Entity } from '../lib/protobuf/response/frameworkUpdate_pb.js'
-import { protoBase64 } from '@bufbuild/protobuf'
+import { protoBase64, WireType } from '@bufbuild/protobuf'
 import { GlobalConfigGroup } from '../lib/protobuf/response/config_pb'
 
 export class BrowseMessage extends YouTubeMessage {
@@ -339,6 +339,20 @@ export class GuideMessage extends YouTubeMessage {
     super(msgType, name)
   }
 
+  parseIconType (value: unknown): number | null {
+    if (typeof value === 'number') {
+      return Number.isInteger(value) && value > 0 ? value : null
+    }
+    if (typeof value === 'string') {
+      const trimmed = value.trim()
+      if (!trimmed || trimmed.toLowerCase() === 'off') return null
+      if (!/^\d+$/.test(trimmed)) return null
+      const parsed = Number.parseInt(trimmed, 10)
+      return parsed > 0 ? parsed : null
+    }
+    return null
+  }
+
   pure (): YouTubeMessage {
     const blackList = ['SPunlimited']
     if (this.argument.blockUpload) blackList.push('FEuploads')
@@ -349,14 +363,31 @@ export class GuideMessage extends YouTubeMessage {
         'FEmusic_immersive'
       )
     }
+    const iconOverrides: Record<string, number> = {}
+    const homeIcon = this.parseIconType(this.argument.homeIcon)
+    if (homeIcon !== null) iconOverrides.FEwhat_to_watch = homeIcon
+    const youIcon = this.parseIconType(this.argument.youIcon)
+    if (youIcon !== null) iconOverrides.FElibrary = youIcon
+
     this.iterate(this.message, 'rendererItems', (obj) => {
       for (let i = obj.rendererItems.length - 1; i >= 0; i--) {
-        const browseId =
-          obj.rendererItems[i]?.iconRender?.browseId ||
-          obj.rendererItems[i]?.labelRender?.browseId
+        const item = obj.rendererItems[i]
+        const entry = item?.iconRender || item?.labelRender
+        const browseId = entry?.browseId
         if (blackList.includes(browseId)) {
           obj.rendererItems.splice(i, 1)
           this.needProcess = true
+          continue
+        }
+        const targetIcon = browseId ? iconOverrides[browseId] : undefined
+        if (targetIcon !== undefined && entry) {
+          if (entry.icon?.iconType !== targetIcon) {
+            entry.icon = new GuideIcon({ iconType: targetIcon })
+            this.needProcess = true
+          }
+          if (item.iconRender && this.removeUnknownField(item.iconRender, 10, WireType.LengthDelimited)) {
+            this.needProcess = true
+          }
         }
       }
     })

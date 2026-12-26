@@ -48,12 +48,23 @@ export const RendererItem = proto3.makeMessageType(
 );
 
 /**
+ * @generated from message youtube.response.browse.GuideIcon
+ */
+export const GuideIcon = proto3.makeMessageType(
+  "youtube.response.browse.GuideIcon",
+  () => [
+    { no: 1, name: "iconType", kind: "scalar", T: 5 /* ScalarType.INT32 */ },
+  ],
+);
+
+/**
  * @generated from message youtube.response.browse.guideEntryRenderer
  */
 export const guideEntryRenderer = proto3.makeMessageType(
   "youtube.response.browse.guideEntryRenderer",
   () => [
     { no: 1, name: "browseId", kind: "scalar", T: 9 /* ScalarType.STRING */ },
+    { no: 5, name: "icon", kind: "message", T: GuideIcon },
   ],
 );
 

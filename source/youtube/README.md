@@ -18,6 +18,8 @@ The init-playback/UMP implementation remains experimental and is not enabled by
 - `blockUpload` removes the upload/create entry (`FEuploads`).
 - `blockShorts` removes the YouTube Shorts entry (`FEshorts`).
 - `blockImmersive` removes the YouTube Music Explore and Immersive entries.
+- `homeIcon` overrides the Home tab (`FEwhat_to_watch`) `icon.iconType` (default `292`, compass; set `off` to keep the server icon).
+- `youIcon` overrides the You tab (`FElibrary`) `icon.iconType` (default `1162`, settings gear; removes the avatar thumbnail field `10` on `iconRender`; set `off` to keep the server avatar/icon).
 
 ## Playback safety and ad filtering
 

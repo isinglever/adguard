@@ -113,6 +113,30 @@ export declare class RendererItem extends Message<RendererItem> {
 }
 
 /**
+ * @generated from message youtube.response.browse.GuideIcon
+ */
+export declare class GuideIcon extends Message<GuideIcon> {
+  /**
+   * @generated from field: int32 iconType = 1;
+   */
+  iconType: number;
+
+  constructor(data?: PartialMessage<GuideIcon>);
+
+  static readonly runtime: typeof proto3;
+  static readonly typeName = "youtube.response.browse.GuideIcon";
+  static readonly fields: FieldList;
+
+  static fromBinary(bytes: Uint8Array, options?: Partial<BinaryReadOptions>): GuideIcon;
+
+  static fromJson(jsonValue: JsonValue, options?: Partial<JsonReadOptions>): GuideIcon;
+
+  static fromJsonString(jsonString: string, options?: Partial<JsonReadOptions>): GuideIcon;
+
+  static equals(a: GuideIcon | PlainMessage<GuideIcon> | undefined, b: GuideIcon | PlainMessage<GuideIcon> | undefined): boolean;
+}
+
+/**
  * @generated from message youtube.response.browse.guideEntryRenderer
  */
 export declare class guideEntryRenderer extends Message<guideEntryRenderer> {
@@ -120,6 +144,11 @@ export declare class guideEntryRenderer extends Message<guideEntryRenderer> {
    * @generated from field: string browseId = 1;
    */
   browseId: string;
+
+  /**
+   * @generated from field: youtube.response.browse.GuideIcon icon = 5;
+   */
+  icon?: GuideIcon;
 
   constructor(data?: PartialMessage<guideEntryRenderer>);
 
