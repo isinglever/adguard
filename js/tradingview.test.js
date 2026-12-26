@@ -112,4 +112,15 @@ assert.ok(offersMapLocalLine.includes('data="{}"'));
 assert.ok(offersMapLocalLine.includes("status-code=200"));
 assert.ok(offersMapLocalLine.includes("application/json"));
 
+const mobileOffersMapLocalLine = crackModule.split("\n").find(l => l.includes("/order\\/mobile\\/offers"));
+assert.ok(mobileOffersMapLocalLine, "tradingview mobile offers Map Local rule must exist in conf/crack.sgmodule");
+const mobileOffersPattern = new RegExp(mobileOffersMapLocalLine.split(/\s+/)[0]);
+assert.ok(mobileOffersPattern.test("https://www.tradingview.com/order/mobile/offers/"));
+assert.ok(mobileOffersPattern.test("https://www.tradingview.com/order/mobile/offers"));
+assert.ok(mobileOffersPattern.test("https://www.tradingview.com/order/mobile/offers/?lang=en"));
+assert.ok(!mobileOffersPattern.test("https://www.tradingview.com/order/mobile/offers/other/"));
+assert.ok(mobileOffersMapLocalLine.includes('data="{\\"offers\\":[]}"'));
+assert.ok(mobileOffersMapLocalLine.includes("status-code=200"));
+assert.ok(mobileOffersMapLocalLine.includes("application/json"));
+
 console.log("TradingView: profile rewrite, offer suppression, field preservation, passthrough, and module patterns passed.");
