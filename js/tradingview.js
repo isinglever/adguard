@@ -43,6 +43,35 @@
     if (Object.prototype.hasOwnProperty.call(target, "is_trial")) {
       target.is_trial = false;
     }
+    if (isObject(target.available_offers)) {
+      target.available_offers = {};
+    }
+    if (Array.isArray(target.mobile_offers)) {
+      target.mobile_offers = [];
+    }
+    if (isObject(target.plan)) {
+      if (Object.prototype.hasOwnProperty.call(target.plan, "pro_plan")) {
+        target.plan.pro_plan = "pro_premium";
+      }
+      if (Object.prototype.hasOwnProperty.call(target.plan, "is_trial_available")) {
+        target.plan.is_trial_available = false;
+      }
+      if (Object.prototype.hasOwnProperty.call(target.plan, "is_lite_plan")) {
+        target.plan.is_lite_plan = false;
+      }
+      if (Object.prototype.hasOwnProperty.call(target.plan, "promo_available_timestamp")) {
+        target.plan.promo_available_timestamp = null;
+      }
+      if (Object.prototype.hasOwnProperty.call(target.plan, "mobile_offers")) {
+        target.plan.mobile_offers = [];
+      }
+      if (
+        isObject(target.plan.android_active_offer) &&
+        Object.prototype.hasOwnProperty.call(target.plan.android_active_offer, "offer_id")
+      ) {
+        target.plan.android_active_offer.offer_id = null;
+      }
+    }
     if (Array.isArray(target.badges)) {
       var hasPremiumBadge = target.badges.some(function (badge) {
         return isObject(badge) && badge.name === "pro:pro_premium";

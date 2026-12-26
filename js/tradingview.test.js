@@ -19,7 +19,7 @@ function run({ request = {}, body = "", status = 200 } = {}) {
   return calls[0];
 }
 
-// Direct profile shape
+// Direct profile shape (including nested plan & offer fields observed in iOS app)
 const directProfile = {
   id: 42,
   username: "synthetic_user",
@@ -28,6 +28,18 @@ const directProfile = {
   pro_plan_original_name: "",
   active_plan: "free",
   is_trial: true,
+  available_offers: { coupon: { code: "PROMO" } },
+  mobile_offers: [{ id: "offer_1" }],
+  plan: {
+    pro_plan: "",
+    is_renewal_active: false,
+    apple_user_id: "00000000-0000-0000-0000-000000000000",
+    is_trial_available: true,
+    is_lite_plan: true,
+    promo_available_timestamp: 1798092000,
+    mobile_offers: [{ offer_type: "mobile_coupon_sale" }],
+    android_active_offer: { offer_id: "discount60-1" }
+  },
   badges: []
 };
 const directOut = JSON.parse(run({ body: JSON.stringify(directProfile) }).body);
@@ -38,6 +50,15 @@ assert.equal(directOut.pro_plan, "pro_premium");
 assert.equal(directOut.pro_plan_original_name, "pro_premium");
 assert.equal(directOut.active_plan, "pro_premium");
 assert.equal(directOut.is_trial, false);
+assert.deepEqual(directOut.available_offers, {});
+assert.deepEqual(directOut.mobile_offers, []);
+assert.equal(directOut.plan.pro_plan, "pro_premium");
+assert.equal(directOut.plan.apple_user_id, "00000000-0000-0000-0000-000000000000");
+assert.equal(directOut.plan.is_trial_available, false);
+assert.equal(directOut.plan.is_lite_plan, false);
+assert.equal(directOut.plan.promo_available_timestamp, null);
+assert.deepEqual(directOut.plan.mobile_offers, []);
+assert.deepEqual(directOut.plan.android_active_offer, { offer_id: null });
 assert.deepEqual(directOut.badges, [{ name: "pro:pro_premium", verbose_name: "Premium" }]);
 // Idempotent
 assert.deepEqual(JSON.parse(run({ body: JSON.stringify(directOut) }).body), directOut);
@@ -67,7 +88,7 @@ for (const tc of [
   assert.deepEqual(run(tc), {});
 }
 
-// Verify conf/crack.sgmodule rule pattern
+// Verify conf/crack.sgmodule rule patterns
 const crackModule = fs.readFileSync(path.join(root, "conf/crack.sgmodule"), "utf8");
 const line = crackModule.split("\n").find(l => l.startsWith("tradingview = "));
 assert.ok(line, "tradingview rule must exist in conf/crack.sgmodule");
@@ -77,4 +98,15 @@ assert.ok(pattern.test(meURL + "?foo=bar"));
 assert.ok(!pattern.test("https://www.tradingview.com/api/v1/user/profile/other/"));
 assert.ok(crackModule.includes("www.tradingview.com"));
 
-console.log("TradingView: profile rewrite, field preservation, passthrough, and module pattern passed.");
+const offersMapLocalLine = crackModule.split("\n").find(l => l.includes("/api\\/v1\\/offers"));
+assert.ok(offersMapLocalLine, "tradingview offers Map Local rule must exist in conf/crack.sgmodule");
+const offersPattern = new RegExp(offersMapLocalLine.split(/\s+/)[0]);
+assert.ok(offersPattern.test("https://www.tradingview.com/api/v1/offers/"));
+assert.ok(offersPattern.test("https://www.tradingview.com/api/v1/offers"));
+assert.ok(offersPattern.test("https://www.tradingview.com/api/v1/offers/?lang=en"));
+assert.ok(!offersPattern.test("https://www.tradingview.com/api/v1/offers/other/"));
+assert.ok(offersMapLocalLine.includes('data="{}"'));
+assert.ok(offersMapLocalLine.includes("status-code=200"));
+assert.ok(offersMapLocalLine.includes("application/json"));
+
+console.log("TradingView: profile rewrite, offer suppression, field preservation, passthrough, and module patterns passed.");
