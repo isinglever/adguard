@@ -89,14 +89,15 @@
       return $done({});
     }
 
+    var planName = "pro_premium_expert";
     var nowSec = Math.floor(Date.now() / 1000);
     var defaultExpireOn = Math.max(1879991937, nowSec + 3 * 365 * 24 * 3600);
 
     target.is_pro = true;
-    target.pro_plan = "pro_premium";
-    target.pro_plan_original_name = "pro_premium";
+    target.pro_plan = planName;
+    target.pro_plan_original_name = planName;
     if (hasOwn(target, "active_plan")) {
-      target.active_plan = "pro_premium";
+      target.active_plan = planName;
     }
     if (hasOwn(target, "is_trial")) {
       target.is_trial = false;
@@ -109,7 +110,7 @@
     }
     if (isObject(target.plan)) {
       var plan = target.plan;
-      plan.pro_plan = "pro_premium";
+      plan.pro_plan = planName;
       plan.is_renewal_active = true;
       if (hasOwn(plan, "is_renewal_paused")) {
         plan.is_renewal_paused = false;
@@ -133,7 +134,7 @@
         plan.merchant = "apple";
       }
       if (hasOwn(plan, "next_pro_plan")) {
-        plan.next_pro_plan = "pro_premium";
+        plan.next_pro_plan = planName;
       }
       if (hasOwn(plan, "billing_cycle")) {
         plan.billing_cycle = "y";
@@ -164,11 +165,12 @@
       }
     }
     if (Array.isArray(target.badges)) {
-      var hasPremiumBadge = target.badges.some(function (badge) {
-        return isObject(badge) && badge.name === "pro:pro_premium";
+      var badgeName = "pro:" + planName;
+      var hasUltimateBadge = target.badges.some(function (badge) {
+        return isObject(badge) && badge.name === badgeName;
       });
-      if (!hasPremiumBadge) {
-        target.badges.push({ name: "pro:pro_premium", verbose_name: "Premium" });
+      if (!hasUltimateBadge) {
+        target.badges.push({ name: badgeName, verbose_name: "Ultimate" });
       }
     }
 
