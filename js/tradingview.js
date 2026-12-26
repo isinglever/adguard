@@ -53,6 +53,12 @@
       if (Object.prototype.hasOwnProperty.call(target.plan, "pro_plan")) {
         target.plan.pro_plan = "pro_premium";
       }
+      if (Object.prototype.hasOwnProperty.call(target.plan, "billing_cycle")) {
+        target.plan.billing_cycle = "y";
+      }
+      if (Object.prototype.hasOwnProperty.call(target.plan, "is_renewal_active")) {
+        target.plan.is_renewal_active = true;
+      }
       if (Object.prototype.hasOwnProperty.call(target.plan, "is_trial_available")) {
         target.plan.is_trial_available = false;
       }

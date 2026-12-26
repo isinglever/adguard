@@ -32,6 +32,7 @@ const directProfile = {
   mobile_offers: [{ id: "offer_1" }],
   plan: {
     pro_plan: "",
+    billing_cycle: null,
     is_renewal_active: false,
     apple_user_id: "00000000-0000-0000-0000-000000000000",
     is_trial_available: true,
@@ -53,6 +54,8 @@ assert.equal(directOut.is_trial, false);
 assert.deepEqual(directOut.available_offers, {});
 assert.deepEqual(directOut.mobile_offers, []);
 assert.equal(directOut.plan.pro_plan, "pro_premium");
+assert.equal(directOut.plan.billing_cycle, "y");
+assert.equal(directOut.plan.is_renewal_active, true);
 assert.equal(directOut.plan.apple_user_id, "00000000-0000-0000-0000-000000000000");
 assert.equal(directOut.plan.is_trial_available, false);
 assert.equal(directOut.plan.is_lite_plan, false);
