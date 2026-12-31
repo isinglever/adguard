@@ -34,7 +34,7 @@
     var rewritten = path + (kept.length ? '?' + kept.join('&') : '') + suffix;
     $done({url: rewritten});
   } catch (e) {
-    console.log('cake today request script error: ' + e);
+    console.log('cake request script error: ' + e);
     $done({});
   }
 
