@@ -19,18 +19,18 @@ const url2 = "https://api.1point3acres.com/api/daily_questions";
  
  const myRequest2 = {
      url: url2,
-     method: method2, // Optional, default GET.
-     headers: headers2, // Optional.
-     body: JSON.stringify(data2) // Optional.
+     method: method2,
+     headers: headers2,
+     body: JSON.stringify(data2)
  };
 
  $task.fetch(myRequest2).then(response => {
     // response.statusCode, response.headers, response.body
     console.log(response.body);
-    $notify("1Point3Acres", "Daily Question Success!", "Your credit: " + response.body['user'['credits']]); // Success!
+    $notify("1Point3Acres", "Daily Question Success!", "Your credit: " + response.body['user'['credits']]);
     $done();
  }, reason => {
     // reason.error
-    $notify("1Point3Acres", "Daily Question Fail!", reason.error); // Error!
+    $notify("1Point3Acres", "Daily Question Fail!", reason.error);
     $done();
  });

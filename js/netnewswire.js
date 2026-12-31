@@ -1,15 +1,7 @@
 /**
- * @fileoverview Example of HTTP rewrite of request header.
- *
- * @supported Quantumult X (v1.0.5-build188)
- *
- * [rewrite_local]
- * ^http://example\.com/resource9/ url script-request-header sample-rewrite-request-header.js
+ * Remove the image size suffix from the request URL and path.
+ * Assumes a filename such as VNa4mmSS_normal.jpg with no query string.
  */
-
-// $request.scheme, $request.method, $request.url, $request.path, $request.headers
-
-// https://pbs.twimg.com/profile_images/1402420199878504452/VNa4mmSS_normal.jpg
 
 
 

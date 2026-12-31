@@ -1,6 +1,5 @@
 /**
- * @isinglever 1point3cares daily checkin
- * and handle the response.
+ * @isinglever Submit the 1Point3Acres daily check-in and report credits.
  *
  */
 
@@ -25,9 +24,9 @@
  
  const myRequest1 = {
      url: url1,
-     method: method1, // Optional, default GET.
-     headers: headers1, // Optional.
-     body: JSON.stringify(data1) // Optional.
+     method: method1,
+     headers: headers1,
+     body: JSON.stringify(data1)
  };
  
  $task.fetch(myRequest1).then(response => {
@@ -38,11 +37,11 @@
         // console.log(obj.msg);
         $done();
      }
-     $notify("1Point3Acres", "Daily Checkin Success!", "Your credits: " + obj.user.credits); // Success!
+     $notify("1Point3Acres", "Daily Checkin Success!", "Your credits: " + obj.user.credits);
 
      $done();
  }, reason => {
      // reason.error
-     $notify("1Point3Acres", "Daily Checkin Fail!", reason.error); // Error!
+     $notify("1Point3Acres", "Daily Checkin Fail!", reason.error);
      $done();
  });

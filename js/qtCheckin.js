@@ -1,6 +1,6 @@
 
 /**
- * @fileoverview Template to compose HTTP reqeuest.
+ * @fileoverview Post a check-in to api.frdic.com and log the response or fetch error.
  * 
  */
 let date = new Date();

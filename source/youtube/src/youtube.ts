@@ -188,7 +188,7 @@ export abstract class YouTubeMessage {
     return adFlag
   }
 
-  // 包含 pagead 字符则判定为广告
+  // 仅检查至少 1000 字节的缓冲区，匹配到 pagead 字节序列时判定为广告
   checkBufferIsAd (filed): boolean {
     if (!filed || filed.data.length < 1000) return false
 

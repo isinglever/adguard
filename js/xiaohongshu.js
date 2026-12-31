@@ -424,7 +424,7 @@ function processResponse(url, obj, opts) {
   if (url.includes("/system_service/splash_config")) {
     if (obj.data && Array.isArray(obj.data.ads_groups) && obj.data.ads_groups.length > 0) {
       for (const group of obj.data.ads_groups) {
-        group.start_time = 3818332800; // 2090-12-31 00:00:00 UTC
+        group.start_time = 3818332800; // 2090-12-30 16:00:00 UTC
         group.end_time = 3818419199;
         if (Array.isArray(group.ads)) {
           for (const ad of group.ads) {
