@@ -123,7 +123,7 @@
     return row;
   }
 
-  // Source: js/boldvoice.js sha256=c8ac6e5a99b73b858cad3e3740cdb8aa69d2a277e4a7a2a5cb51742f69355507
+  // Source: js/boldvoice.js sha256=315367f4f0aea51bdda445d272e84da1d698cd84a4b24d2e891e42e0f28e5764
 function runBoldVoice($request, $response, $done) {
 // BoldVoice 4.3.9 (5), captured 2026-09-06: local subscription response experiment.
 // See module/boldvoice.md for evidence, setup, and unverified backend fields.
@@ -202,8 +202,7 @@ function runBoldVoice($request, $response, $done) {
       grace_period_expires_date: null
     });
     if (profile) {
-      // The capture contains only expired_trial and an empty activeSubscriptions.
-      // "active" and this product-keyed map are assumptions for in-app testing.
+      // Preserve the entitlement-keyed activeSubscriptions shape used by the app.
       user.isSubscriber = true;
       // Local Super upsell experiment; the banner's condition is not verified.
       // This does not establish a RevenueCat Pro entitlement or server access.
@@ -218,7 +217,7 @@ function runBoldVoice($request, $response, $done) {
       user.cancelled_date = null;
       if (Object.prototype.hasOwnProperty.call(user, "subscription_duration_in_months")) user.subscription_duration_in_months = 12;
       if (Object.prototype.hasOwnProperty.call(user, "subscription_store")) user.subscription_store = "app_store";
-      if (record(subscriber.activeSubscriptions)) subscriber.activeSubscriptions[product] = Object.assign({}, subscription);
+      if (record(subscriber.activeSubscriptions)) subscriber.activeSubscriptions.subscription = Object.assign({}, subscriber.entitlements.subscription);
     }
     return $done({ body: JSON.stringify(body) });
   } catch (_) {

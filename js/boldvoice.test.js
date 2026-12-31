@@ -79,7 +79,8 @@ for (const [url, method, fixture, nested] of [
   assert.equal(u.subProduct, product);
   assert.equal(u.subscription_renews_or_expires_date, u.subscriptionData.entitlements.subscription.expires_date);
   assert.equal(u.cancelled_date, null);
-  assert.deepEqual(u.subscriptionData.activeSubscriptions[product], u.subscriptionData.subscriptions[product]);
+  assert.deepEqual(u.subscriptionData.activeSubscriptions.subscription, u.subscriptionData.entitlements.subscription);
+  assert.equal(u.subscriptionData.activeSubscriptions[product], undefined);
   assert.deepEqual(u.subscriptionData.activeSubscriptions.other, subscriber.activeSubscriptions.other);
   for (const key of ["id", "featureFlags", "unlockAll", "first_trial_or_purchase_date", "latestPurchaserInfo"]) {
     assert.deepEqual(u[key], user[key]);

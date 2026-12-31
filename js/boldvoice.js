@@ -75,8 +75,7 @@
       grace_period_expires_date: null
     });
     if (profile) {
-      // The capture contains only expired_trial and an empty activeSubscriptions.
-      // "active" and this product-keyed map are assumptions for in-app testing.
+      // Preserve the entitlement-keyed activeSubscriptions shape used by the app.
       user.isSubscriber = true;
       // Local Super upsell experiment; the banner's condition is not verified.
       // This does not establish a RevenueCat Pro entitlement or server access.
@@ -91,7 +90,7 @@
       user.cancelled_date = null;
       if (Object.prototype.hasOwnProperty.call(user, "subscription_duration_in_months")) user.subscription_duration_in_months = 12;
       if (Object.prototype.hasOwnProperty.call(user, "subscription_store")) user.subscription_store = "app_store";
-      if (record(subscriber.activeSubscriptions)) subscriber.activeSubscriptions[product] = Object.assign({}, subscription);
+      if (record(subscriber.activeSubscriptions)) subscriber.activeSubscriptions.subscription = Object.assign({}, subscriber.entitlements.subscription);
     }
     return $done({ body: JSON.stringify(body) });
   } catch (_) {
