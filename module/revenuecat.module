@@ -8,7 +8,7 @@ http-request ^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers\/[^/?
 http-request ^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers\/[^/?#]+(\/(offerings|attributes))?\/?|receipts|product_entitlement_mapping)(\?[^#]*)?$ header-del If-Modified-Since
 
 [Script]
-revenuecat_router_response = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers\/[^/?#]+\/?|receipts)(\?[^#]*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/isinglever/adguard/f9bedadee13f13ac006195499a7bdc8b51444bca/js/revenuecat_router.js,script-update-interval=86400
+revenuecat_router_response = type=http-response,pattern=^https:\/\/api\.(revenuecat|rc-backup)\.com\/v1\/(subscribers\/[^/?#]+\/?|receipts)(\?[^#]*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/isinglever/adguard/ce5f0bc177fa4d55923b1203b9628f9dfe37ad14/js/revenuecat_router.js,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% api.revenuecat.com, api.rc-backup.com
